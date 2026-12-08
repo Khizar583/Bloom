@@ -63,7 +63,7 @@ for (const item of due) {
   const response=await messaging.sendEachForMulticast({
     tokens:tokens.map(x=>x.token),
     notification:{title:item.title,body:item.body},
-    webpush:{notification:{icon:"https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/icon.svg",badge:"https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/icon.svg"},fcmOptions:{link:"https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPOSITORY/"}}
+    webpush:{notification:{icon:"https://khizar583.github.io/Bloom/icon.svg",badge:"https://khizar583.github.io/Bloom/icon.svg"},fcmOptions:{link:"https://khizar583.github.io/Bloom/"}}
   });
   sentCount+=response.successCount;
   for(let i=0;i<response.responses.length;i++){
