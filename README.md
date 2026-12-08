@@ -1,7 +1,7 @@
 # Bloom, My Love — free Firebase + GitHub Pages edition
 
 ## What is included
-- Mobile-first wellness tracker for Khwla.
+- Mobile-first wellness tracker for .
 - Email/password authentication.
 - Firestore cloud history, shared across devices when the same account is used.
 - Lifetime totals calculated from all saved daily records.
@@ -55,7 +55,7 @@ This uses GitHub Actions instead of Firebase Cloud Functions / Cloud Scheduler. 
 
 The service account key is used only in GitHub Actions. Admin SDK bypasses Firestore security rules, so protect the secret carefully. If exposed, revoke/delete the key in Google Cloud IAM immediately.
 
-## D. Install on Khwla's phone
+## D. Install on 's phone
 1. Open the GitHub Pages URL on her phone.
 2. Create one account with email and password. Use the same account on another phone if you both want to see the same journal.
 3. Install the site:
