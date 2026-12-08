@@ -1,0 +1,18 @@
+{
+  "name": "Bloom, My Love \u2014 Khwla's Journal",
+  "short_name": "Bloom \u2661",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9f7",
+  "theme_color": "#f8e9ec",
+  "description": "A little wellness journal made with love for Khwla.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

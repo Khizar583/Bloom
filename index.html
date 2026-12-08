@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8e9ec">
+  <meta name="description" content="A little wellness journal made with love for Khwla.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg">
+  <title>Bloom, My Love ♡</title>
+  <style>
+    :root {
+      --ink: #654b53;
+      --muted: #987d84;
+      --pink: #d98fa3;
+      --dark: #a85f76;
+      --rose: #f8e9ec;
+      --cream: #fffaf6;
+      --lav: #f0eaf7;
+      --sage: #e8f0e8;
+      --blue: #e8f2f6;
+      --line: #f0dfe3;
+      --shadow: 0 10px 30px #754b5812
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fff9f7, #fbf1f1 60%, #f8f4f7);
+      color: var(--ink);
+      font-family: ui-rounded, "Avenir Next", system-ui, sans-serif
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    .wrap {
+      max-width: 800px;
+      margin: auto;
+      padding: 15px 13px 100px
+    }
+
+    .hero {
+      padding: 25px 21px;
+      border-radius: 27px;
+      background: linear-gradient(135deg, #f9e6eb, #fff2ed 55%, #f0eaf7);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero:after {
+      content: "✿";
+      position: absolute;
+      right: 7px;
+      top: -25px;
+      font-size: 120px;
+      color: #fff8
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--dark);
+      font-weight: 800
+    }
+
+    h1 {
+      font: 500 clamp(34px, 9vw, 48px)/1.05 Georgia, serif;
+      color: #875665;
+      margin: 12px 0 8px
+    }
+
+    .hero p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #8d6d77;
+      max-width: 410px;
+      margin: 0
+    }
+
+    .date {
+      font-size: 11px;
+      color: #9a7781;
+      margin-top: 14px
+    }
+
+    h2 {
+      font: 500 23px Georgia, serif;
+      color: #805665;
+      margin: 0
+    }
+
+    .section {
+      margin-top: 25px;
+      scroll-margin-top: 12px
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin: 0 2px 11px;
+      gap: 8px
+    }
+
+    .sub,
+    .tiny {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .card {
+      background: #ffffffd9;
+      border: 1px solid #fff;
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--shadow)
+    }
+
+    .stat {
+      min-height: 106px
+    }
+
+    .stat .emoji {
+      font-size: 20px
+    }
+
+    .num {
+      font: 500 29px Georgia, serif;
+      color: #9c6275;
+      margin: 7px 0 2px
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 750
+    }
+
+    .wide {
+      grid-column: 1/-1
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      background: #f5e3e8;
+      color: #92586b;
+      font-weight: 750;
+      font-size: 12px
+    }
+
+    .primary {
+      background: #bd788d;
+      color: white
+    }
+
+    .soft {
+      background: #f1edf6;
+      color: #806b91
+    }
+
+    .btnline {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid #f0e1e5;
+      border-radius: 11px;
+      padding: 10px;
+      background: #fffdfc;
+      color: var(--ink);
+      margin-top: 5px;
+      font-size: 13px
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .between {
+      justify-content: space-between
+    }
+
+    .progress {
+      height: 8px;
+      background: #f4e8eb;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 10px 0
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #d98fa3, #b89bcf);
+      width: 0
+    }
+
+    .tea-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .tea-choice {
+      background: #fffafa;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px;
+      text-align: left;
+      color: var(--ink);
+      font-size: 12px
+    }
+
+    .tea-choice strong {
+      display: block;
+      margin-top: 5px
+    }
+
+    .tea-choice.active {
+      border-color: #d28da1;
+      background: #fff0f3
+    }
+
+    .glasses {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px
+    }
+
+    .glass {
+      min-height: 47px;
+      border: 1px solid #dceaf0;
+      background: #f4fafc;
+      border-radius: 12px;
+      color: #7daabd;
+      font-size: 18px
+    }
+
+    .glass.filled {
+      background: #dceef4;
+      border-color: #b9d9e4;
+      color: #47859c
+    }
+
+    .meal {
+      padding: 12px 0;
+      border-bottom: 1px solid #f3e9eb
+    }
+
+    .meal:last-child {
+      border: 0
+    }
+
+    .meal-top {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .meal-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #fbf0e7;
+      display: grid;
+      place-items: center;
+      font-size: 20px
+    }
+
+    .meal-title {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 750
+    }
+
+    .status {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .meal-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 9px 0 0 50px
+    }
+
+    .meal-actions button {
+      padding: 7px 9px;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink)
+    }
+
+    .meal-actions button.selected {
+      background: #e8f0e8;
+      border-color: #9cbba2
+    }
+
+    .meal input {
+      margin: 8px 0 0 50px;
+      width: calc(100% - 50px)
+    }
+
+    .note {
+      background: linear-gradient(135deg, #f9eaf0, #f3eef8);
+      border-radius: 21px;
+      padding: 18px
+    }
+
+    .note-label {
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #a66e82;
+      font-weight: 800
+    }
+
+    .note p {
+      font: italic 18px/1.5 Georgia, serif;
+      color: #805665;
+      margin: 10px 0
+    }
+
+    .note small {
+      color: #a47e8a
+    }
+
+    .daygrid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 12px
+    }
+
+    .day {
+      background: #f8f2f3;
+      border-radius: 10px;
+      text-align: center;
+      padding: 8px 2px;
+      font-size: 10px;
+      color: #a58b92
+    }
+
+    .day b {
+      display: block;
+      font-size: 15px;
+      margin-top: 5px
+    }
+
+    .day.done {
+      background: #e8f0e8;
+      color: #64856a
+    }
+
+    .list {
+      display: grid;
+      gap: 8px
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2e7e9;
+      font-size: 12px
+    }
+
+    .history-row:last-child {
+      border: 0
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      background: #fffaf7ed;
+      backdrop-filter: blur(14px);
+      border-top: 1px solid #f0e2e5;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 8px 3px calc(8px + env(safe-area-inset-bottom))
+    }
+
+    .nav button {
+      border: 0;
+      background: none;
+      color: #a2868e;
+      font-size: 9px;
+      display: grid;
+      gap: 3px;
+      justify-items: center;
+      min-width: 55px
+    }
+
+    .nav span {
+      font-size: 18px
+    }
+
+    .nav button.active {
+      color: #ad667d;
+      font-weight: 800
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+      background: #72515d;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9;
+      transition: opacity .2s
+    }
+
+    .toast.show {
+      opacity: 1
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .auth {
+      max-width: 420px;
+      margin: 25px auto
+    }
+
+    .auth h2 {
+      margin-bottom: 10px
+    }
+
+    .auth .field {
+      margin-bottom: 9px
+    }
+
+    @media(min-width:620px) {
+      .wrap {
+        padding: 25px 20px 110px
+      }
+
+      .hero {
+        padding: 34px
+      }
+
+      .card {
+        padding: 18px
+      }
+
+      .grid {
+        gap: 13px
+      }
+
+      .nav button {
+        min-width: 70px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">a little space made with love</div>
+      <h1>Bloom, my<br>Khwla ♡</h1>
+      <p>For my Cherry Blossom, my Sunflower, my Sweetheart — a gentle place to care for yourself, one little moment at
+        a time.</p>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section id="authPanel" class="card auth">
+      <h2>Welcome, Khwla ♡</h2>
+      <p class="tiny">Sign in to keep your journal safe and synced across devices. Use the same account on both phones
+        if you want to share the journal.</p>
+      <input class="field" id="email" type="email" placeholder="Email address" autocomplete="username">
+      <input class="field" id="password" type="password" placeholder="Password (at least 6 characters)"
+        autocomplete="current-password">
+      <div class="btnline"><button class="btn primary" id="signIn">Sign in</button><button class="btn"
+          id="signUp">Create account</button></div>
+      <div class="tiny" id="authMessage" aria-live="polite"></div>
+    </section>
+
+    <div id="app" class="hidden">
+      <section class="section" id="dashboard">
+        <div class="head">
+          <div>
+            <h2>Your little progress</h2>
+            <div class="sub">Little steps are still lovely steps.</div>
+          </div><button class="btn" id="signOut">Sign out</button>
+        </div>
+        <div class="grid">
+          <div class="card stat">
+            <div class="emoji">☕</div>
+            <div class="num" id="lifeChaiFree">0</div>
+            <div class="label">Chai-free days</div>
+            <div class="tiny">days recorded without chai</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">☕</div>
+            <div class="num" id="lifeChaiCups">0</div>
+            <div class="label">Chai cups</div>
+            <div class="tiny">lifetime total</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">🍵</div>
+            <div class="num" id="lifeGreen">0</div>
+            <div class="label">Green tea cups</div>
+            <div class="tiny">lifetime total</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">🫖</div>
+            <div class="num" id="lifeBlack">0</div>
+            <div class="label">Black tea cups</div>
+            <div class="tiny">lifetime total</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">💧</div>
+            <div class="num" id="lifeWater">0</div>
+            <div class="label">Water glasses</div>
+            <div class="tiny">lifetime total</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">🥗</div>
+            <div class="num" id="lifeMeals">0</div>
+            <div class="label">Meals completed</div>
+            <div class="tiny">lifetime total</div>
+          </div>
+          <div class="card stat">
+            <div class="emoji">🌷</div>
+            <div class="num" id="lifeMissed">0</div>
+            <div class="label">Meals missed</div>
+            <div class="tiny">with reasons recorded</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tea">
+        <div class="head">
+          <div>
+            <h2>My tea diary ☕</h2>
+            <div class="sub">A kind check-in, never a reason to feel guilty.</div>
+          </div>
+        </div>
+        <div class="card"><b style="font-size:13px">What did you drink today, Khwla?</b>
+          <div class="tea-grid">
+            <button class="tea-choice" data-tea="none">🌷<strong>No chai today</strong><span class="tiny">Chai-free
+                day</span></button>
+            <button class="tea-choice" data-tea="green">🍵<strong>Green tea</strong><span class="tiny">Record cups
+                below</span></button>
+            <button class="tea-choice" data-tea="black">🫖<strong>Black tea</strong><span class="tiny">Record cups
+                below</span></button>
+            <button class="tea-choice" data-tea="chai">☕<strong>Chai today</strong><span class="tiny">Honest tracking,
+                no guilt</span></button>
+          </div><label class="tiny" for="teaCups">Number of cups (for green/black/chai)</label><input class="field"
+            id="teaCups" type="number" min="0" max="30" value="1">
+          <div class="btnline"><button class="btn primary" id="saveTea">Save tea check-in</button><span class="tiny"
+              id="teaStatus"></span></div>
+        </div>
+      </section>
+
+      <section class="section" id="water">
+        <div class="head">
+          <div>
+            <h2>A sip for my girl 💧</h2>
+            <div class="sub">Tap each glass when you finish it.</div>
+          </div>
+        </div>
+        <div class="card" style="background:linear-gradient(145deg,#f5fbfd,#fff)">
+          <div class="row between">
+            <div>
+              <div class="num"><span id="todayWater">0</span> <small style="font-size:15px">/ <span
+                    id="waterGoalLabel">8</span></small></div>
+              <div class="tiny">glasses today</div>
+            </div><span style="font-size:35px">🫧</span>
+          </div>
+          <div class="progress"><span id="waterProgress"></span></div>
+          <div class="glasses" id="glasses"></div>
+          <div class="btnline"><button class="btn soft" id="undoWater">Undo</button><button class="btn"
+              id="waterGoal">Change daily goal</button></div>
+        </div>
+      </section>
+
+      <section class="section" id="meals">
+        <div class="head">
+          <div>
+            <h2>Three little meal dates 🍓</h2>
+            <div class="sub">If a meal doesn't happen, tell us why. No judgement.</div>
+          </div>
+        </div>
+        <div class="card" id="mealList"></div>
+      </section>
+
+      <section class="section" id="love">
+        <div class="head">
+          <div>
+            <h2>A note from your person 💌</h2>
+            <div class="sub">A never-ending little collection of love.</div>
+          </div>
+        </div>
+        <div class="note">
+          <div class="note-label">a little reminder for my Khwla</div>
+          <p id="loveText"></p><small>with all my love, always ♡</small>
+          <div class="btnline"><button class="btn" id="newNote">Another note for me ↗</button></div>
+        </div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="head">
+          <div>
+            <h2>Her little history 📖</h2>
+            <div class="sub">Every saved day, all in one place.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row between"><label class="tiny" for="historyMonth">Choose month</label><input id="historyMonth"
+              type="month" class="field" style="max-width:165px;margin:0"></div>
+          <div id="historyList" class="list" style="margin-top:12px"></div>
+          <div class="btnline"><button class="btn" id="exportCsv">Download history CSV</button></div>
+        </div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="head">
+          <div>
+            <h2>Little reminders ⚙️</h2>
+            <div class="sub">Set a gentle routine that suits you.</div>
+          </div>
+        </div>
+        <div class="card list">
+          <b style="font-size:13px">Meal reminders</b>
+          <div class="row between"><label class="tiny">Breakfast</label><input id="breakfastTime" class="field"
+              type="time" value="08:30" style="max-width:130px;margin:0"></div>
+          <div class="row between"><label class="tiny">Lunch</label><input id="lunchTime" class="field" type="time"
+              value="13:00" style="max-width:130px;margin:0"></div>
+          <div class="row between"><label class="tiny">Dinner</label><input id="dinnerTime" class="field" type="time"
+              value="19:30" style="max-width:130px;margin:0"></div>
+          <div class="row between"><label class="tiny">Water reminders start</label><input id="waterStart" class="field"
+              type="time" value="10:00" style="max-width:130px;margin:0"></div>
+          <div class="row between"><label class="tiny">Water reminders end</label><input id="waterEnd" class="field"
+              type="time" value="21:00" style="max-width:130px;margin:0"></div>
+          <div class="row between"><label class="tiny">Water interval</label><select id="waterEvery" class="field"
+              style="max-width:130px;margin:0">
+              <option value="60">1 hour</option>
+              <option value="120" selected>2 hours</option>
+              <option value="180">3 hours</option>
+            </select></div>
+          <div class="row"><input id="mealReminders" type="checkbox" checked><label class="tiny"
+              for="mealReminders">Enable meal reminders</label></div>
+          <div class="row"><input id="waterReminders" type="checkbox" checked><label class="tiny"
+              for="waterReminders">Enable water reminders</label></div>
+          <button class="btn" id="saveSettings">Save reminder schedule</button>
+          <div class="tiny">Timezone: Asia/Karachi. Background push reminders are checked by GitHub Actions about every
+            5 minutes; delivery may be delayed. Enable notifications on each phone.</div>
+          <hr style="border:0;border-top:1px solid var(--line);width:100%">
+          <b style="font-size:13px">Phone notifications</b><button class="btn primary" id="enablePush">Enable
+            notifications on this phone</button>
+          <div class="tiny" id="pushStatus">On iPhone, install this website to the Home Screen first, then open it and
+            enable notifications.</div>
+        </div>
+      </section>
+    </div>
+    <div class="tiny" style="text-align:center;margin:25px 0">made with infinite love for Khwla ♡</div>
+  </main>
+  <nav class="nav hidden" id="nav"><button class="active" data-target="dashboard"><span>♡</span>Home</button><button
+      data-target="tea"><span>🍵</span>Tea</button><button data-target="water"><span>💧</span>Water</button><button
+      data-target="meals"><span>🍓</span>Meals</button><button
+      data-target="history"><span>📖</span>History</button><button
+      data-target="settings"><span>⚙️</span>Settings</button></nav>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+    import {getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    import {getFirestore, doc, setDoc, getDoc, collection, getDocs, serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+    import {getMessaging, getToken, isSupported} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
+
+    /* STEP 1: Replace these values with your Firebase Web App config. */
+    const firebaseConfig = {
+      apiKey: "AIzaSyBmig6cTc1ukySIVQp0XTjPIembJuomE9M",
+      authDomain: "bloom-569b8.firebaseapp.com",
+      projectId: "bloom-569b8",
+      storageBucket: "bloom-569b8.firebasestorage.app",
+      messagingSenderId: "205129473414",
+      appId: "1:205129473414:web:8dee52cd044b58ff60a007"
+    };
+    /* STEP 2: Paste the Web Push public VAPID key from Firebase Console. */
+    const VAPID_KEY = "BIIIYU7Tm4sN7PNzQQwmjA1x25E_zqO-sBUcvX-ncOLVWc_yavIjAyThx6iRu_EiOPcGh-pKkGvH_8pvmjU9jdE";
+    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+    const $ = id => document.getElementById(id); let currentUser = null, days = {}, settings = {timezone: "Asia/Karachi", breakfastTime: "08:30", lunchTime: "13:00", dinnerTime: "19:30", waterStart: "10:00", waterEnd: "21:00", waterEvery: 120, mealReminders: true, waterReminders: true, waterGoal: 8};
+    const todayKey = () => new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
+    const pathDay = k => doc(db, "users", currentUser.uid, "days", k);
+    const blank = () => ({teaType: "", teaCups: 0, water: 0, waterGoal: settings.waterGoal, meals: {breakfast: {status: "pending", reason: "", note: ""}, lunch: {status: "pending", reason: "", note: ""}, dinner: {status: "pending", reason: "", note: ""}}, updatedAt: serverTimestamp()});
+    function toast(s) {$("toast").textContent = s; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2300)}
+    function safeConfig() {return firebaseConfig.apiKey !== "PASTE_API_KEY" && VAPID_KEY !== "PASTE_PUBLIC_VAPID_KEY"}
+    function escapeHtml(s = "") {return String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]))}
+    const nicknames = ["My Cherry", "My Blossom", "My Sunflower", "My Sweetheart", "My Moon", "My MoonFlower", "My Pearl", "My Dove", "My Dovey Dove", "My Cutie", "My Janeman", "My Dilrubaaaaaa", "Meri Pyaaaariiiii Khwlaaaaaaaa"];
+    const openers = ["I love you so much, ", "I am so proud of you, ", "A little reminder for ", "You make my world softer, ", "Sending the biggest hug to "];
+    const endings = ["Please take care of yourself today. You deserve gentleness, always. ♡", "One small step is still progress. Keep going at your own pace. 🌷", "You are doing better than you think, and I believe in you. 💗", "Eat well, drink some water, and remember that you are deeply loved. 🧸", "Whatever today brings, I am always cheering for you. ✨", "You don't have to be perfect. Just be kind to yourself. I love you. ♡", "I hope you smile today because your smile is my favourite thing. 🌸", "Rest when you need to, celebrate the little wins, and never doubt how special you are. 💕"];
+    function newLove() {const n = nicknames[Math.floor(Math.random() * nicknames.length)], o = openers[Math.floor(Math.random() * openers.length)], e = endings[Math.floor(Math.random() * endings.length)]; $("loveText").textContent = o + n + "! " + e}
+    function today() {return days[todayKey()] || blank()}
+    async function loadAll() {
+      const profile = await getDoc(doc(db, "users", currentUser.uid)); if (profile.exists()) settings = {...settings, ...profile.data().settings}; else await saveProfile();
+      const snap = await getDocs(collection(db, "users", currentUser.uid, "days"));
+      days = {}; snap.forEach(d => days[d.id] = d.data());
+      $("authPanel").classList.add("hidden"); $("app").classList.remove("hidden"); $("nav").classList.remove("hidden");
+      $("today").textContent = new Date().toLocaleDateString("en-PK", {weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Karachi"});
+      populateSettings(); render(); newLove();
+    }
+    async function saveDay() {const d = today(); d.updatedAt = serverTimestamp(); await setDoc(pathDay(todayKey()), d, {merge: true}); days[todayKey()] = {...d}; render()}
+    async function saveProfile() {await setDoc(doc(db, "users", currentUser.uid), {displayName: "Khwla", settings, updatedAt: serverTimestamp()}, {merge: true});}
+    function populateSettings() {for (const k of ["breakfastTime", "lunchTime", "dinnerTime", "waterStart", "waterEnd", "waterEvery", "mealReminders", "waterReminders"]) {const el = $(k); if (el.type === "checkbox") el.checked = !!settings[k]; else el.value = settings[k] ?? el.value} }
+    function render() {
+      const d = today(); document.querySelectorAll("[data-tea]").forEach(b => b.classList.toggle("active", b.dataset.tea === d.teaType));
+      $("teaCups").value = d.teaCups || 1; $("todayWater").textContent = d.water || 0; $("waterGoalLabel").textContent = d.waterGoal || settings.waterGoal;
+      $("waterProgress").style.width = Math.min(100, (d.water || 0) / (d.waterGoal || settings.waterGoal) * 100) + "%";
+      $("glasses").innerHTML = ""; for (let i = 0; i < (d.waterGoal || settings.waterGoal); i++) {const b = document.createElement("button"); b.className = "glass" + (i < (d.water || 0) ? " filled" : ""); b.textContent = i < (d.water || 0) ? "💧" : "＋"; b.onclick = async () => {d.water = Math.min((d.water || 0) + 1, d.waterGoal || settings.waterGoal); await saveDay()}; $("glasses").append(b)}
+      const mealDefs = [["breakfast", "🌞", "Breakfast"], ["lunch", "🥗", "Lunch"], ["dinner", "🌙", "Dinner"]];
+      $("mealList").innerHTML = mealDefs.map(([k, em, n]) => {const m = d.meals?.[k] || {status: "pending", reason: "", note: ""}; return `<div class="meal"><div class="meal-top"><div class="meal-emoji">${em}</div><div class="meal-title">${n}<div class="status">${m.status === "done" ? "Completed ♡" : m.status === "missed" ? "Missed — reason recorded" : "Not logged yet"}</div></div></div><div class="meal-actions"><button data-meal="${k}" data-status="done" class="${m.status === "done" ? "selected" : ""}">✓ Completed</button><button data-meal="${k}" data-status="missed" class="${m.status === "missed" ? "selected" : ""}">Missed</button><button data-meal="${k}" data-status="pending" class="${m.status === "pending" ? "selected" : ""}">Not logged</button></div>${m.status === "missed" ? `<input class="field" data-reason="${k}" placeholder="Why was this meal missed?" value="${escapeHtml(m.reason || "")}">` : ""}<input class="field" data-note="${k}" placeholder="What did you eat? (optional)" value="${escapeHtml(m.note || "")}"></div>`}).join("");
+      document.querySelectorAll("[data-meal]").forEach(b => b.onclick = async () => {const k = b.dataset.meal; d.meals[k] ||= {}; d.meals[k].status = b.dataset.status; if (b.dataset.status !== "missed") d.meals[k].reason = ""; await saveDay()});
+      document.querySelectorAll("[data-reason]").forEach(el => el.onchange = async () => {d.meals[el.dataset.reason].reason = el.value; await saveDay()});
+      document.querySelectorAll("[data-note]").forEach(el => el.onchange = async () => {d.meals[el.dataset.note].note = el.value; await saveDay()});
+      renderStats(); renderHistory(); renderWeek();
+    }
+    function renderStats() {
+      const vals = Object.values(days); let chaiFree = 0, chaiCups = 0, green = 0, black = 0, water = 0, done = 0, missed = 0;
+      vals.forEach(d => {
+        if (["none", "green", "black"].includes(d.teaType)) chaiFree++;
+        if (d.teaType === "chai") chaiCups += Number(d.teaCups || 0);
+        if (d.teaType === "green") green += Number(d.teaCups || 0);
+        if (d.teaType === "black") black += Number(d.teaCups || 0);
+        water += Number(d.water || 0);
+        Object.values(d.meals || {}).forEach(m => {if (m.status === "done") done++; if (m.status === "missed") missed++});
+      });
+      $("lifeChaiFree").textContent = chaiFree; $("lifeChaiCups").textContent = chaiCups; $("lifeGreen").textContent = green; $("lifeBlack").textContent = black; $("lifeWater").textContent = water; $("lifeMeals").textContent = done; $("lifeMissed").textContent = missed;
+    }
+    function renderHistory() {
+      const month = $("historyMonth").value || todayKey().slice(0, 7); $("historyMonth").value = month;
+      const entries = Object.entries(days).filter(([k]) => k.startsWith(month)).sort((a, b) => b[0].localeCompare(a[0]));
+      $("historyList").innerHTML = entries.length ? entries.map(([k, d]) => {const meals = Object.values(d.meals || {}); return `<div class="history-row"><div><b>${k}</b><div class="tiny">${d.teaType ? `Tea: ${d.teaType} (${d.teaCups || 0} cups)` : "Tea not logged"} · Water: ${d.water || 0} · Meals: ${meals.filter(m => m.status === "done").length} done / ${meals.filter(m => m.status === "missed").length} missed</div>${meals.filter(m => m.status === "missed" && m.reason).map(m => `<div class="tiny">Missed: ${escapeHtml(m.reason)}</div>`).join("")}</div><span>♡</span></div>`}).join("") : '<div class="tiny">No saved entries for this month yet.</div>';
+    }
+    function renderWeek() {const arr = []; for (let i = 6; i >= 0; i--) {const dt = new Date(); dt.setDate(dt.getDate() - i); const k = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"}).format(dt); arr.push([dt, days[k]?.teaType === "none"])} $("historyList").dataset.week = "";/* weekly view is included in history summaries */}
+    document.querySelectorAll("[data-tea]").forEach(b => b.onclick = () => {document.querySelectorAll("[data-tea]").forEach(x => x.classList.toggle("active", x === b)); window.selectedTea = b.dataset.tea});
+    $("saveTea").onclick = async () => {const d = today(), type = window.selectedTea || d.teaType; if (!type) {toast("Choose a tea check-in first ♡"); return } d.teaType = type; d.teaCups = type === "none" ? 0 : Math.max(0, Number($("teaCups").value || 0)); await saveDay(); $("teaStatus").textContent = "Saved for today ♡"};
+    $("undoWater").onclick = async () => {const d = today(); d.water = Math.max(0, (d.water || 0) - 1); await saveDay()};
+    $("waterGoal").onclick = async () => {const v = prompt("Choose your daily water-glass goal:", String(settings.waterGoal)); if (v && Number(v) > 0 && Number(v) <= 30) {settings.waterGoal = Number(v); await saveProfile(); const d = today(); d.waterGoal = settings.waterGoal; await saveDay()} };
+    $("saveSettings").onclick = async () => {for (const k of ["breakfastTime", "lunchTime", "dinnerTime", "waterStart", "waterEnd"]) settings[k] = $(k).value; settings.waterEvery = Number($("waterEvery").value); settings.mealReminders = $("mealReminders").checked; settings.waterReminders = $("waterReminders").checked; await saveProfile(); toast("Reminder schedule saved ♡")};
+    $("newNote").onclick = newLove; $("historyMonth").onchange = renderHistory;
+    $("exportCsv").onclick = () => {const rows = [["Date", "Tea type", "Tea cups", "Water glasses", "Breakfast status", "Breakfast reason", "Lunch status", "Lunch reason", "Dinner status", "Dinner reason"]]; Object.entries(days).sort().forEach(([k, d]) => rows.push([k, d.teaType || "", d.teaCups || 0, d.water || 0, ...["breakfast", "lunch", "dinner"].flatMap(m => [d.meals?.[m]?.status || "", d.meals?.[m]?.reason || ""])])); const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "khwla-bloom-history.csv"; a.click(); URL.revokeObjectURL(a.href)};
+    $("signIn").onclick = async () => {try {await signInWithEmailAndPassword(auth, $("email").value, $("password").value)} catch (e) {$("authMessage").textContent = e.message} };
+    $("signUp").onclick = async () => {try {await createUserWithEmailAndPassword(auth, $("email").value, $("password").value)} catch (e) {$("authMessage").textContent = e.message} };
+    $("signOut").onclick = () => signOut(auth);
+    $("enablePush").onclick = async () => {
+      try {
+        if (!safeConfig()) throw Error("Add your Firebase web config and VAPID public key in index.html first.");
+        if (!("Notification" in window)) throw Error("This browser does not support notifications.");
+        if (!("serviceWorker" in navigator)) throw Error("Service workers are not supported.");
+        const supported = await isSupported(); if (!supported) throw Error("Firebase web messaging is not supported in this browser.");
+        const permission = await Notification.requestPermission(); if (permission !== "granted") throw Error("Notification permission was not granted.");
+        const reg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
+        const messaging = getMessaging(app); const token = await getToken(messaging, {vapidKey: VAPID_KEY, serviceWorkerRegistration: reg});
+        if (!token) throw Error("Could not register this phone for push notifications.");
+        const tokenId = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))).map(b => b.toString(16).padStart(2, "0")).join("");
+        await setDoc(doc(db, "users", currentUser.uid, "devices", tokenId), {token, platform: navigator.userAgent, updatedAt: serverTimestamp()});
+        $("pushStatus").textContent = "This phone is registered for push reminders. Send a test from Firebase or wait for your schedule.";
+      } catch (e) {$("pushStatus").textContent = e.message;}
+    }
+      ;
+    document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x === b)); document.getElementById(b.dataset.target).scrollIntoView({behavior: "smooth"})});
+    onAuthStateChanged(auth, async u => {currentUser = u; if (u) {try {await loadAll()} catch (e) {$("authMessage").textContent = e.message} } else {$("authPanel").classList.remove("hidden"); $("app").classList.add("hidden"); $("nav").classList.add("hidden")} });
+  </script>
+</body>
+
+</html>

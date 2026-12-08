@@ -1,0 +1,8 @@
+{
+  "name": "bloom-my-love-reminder-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"send-reminders": "node send-reminders.mjs"},
+  "dependencies": {"firebase-admin": "^13.0.0"}
+}
