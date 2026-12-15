@@ -1,18 +1,16 @@
 {
-  "name": "Bloom, My Love \u2014 Khwla's Journal",
-  "short_name": "Bloom \u2661",
+  "id": "./",
+  "name": "Bloom — Our little world",
+  "short_name": "Bloom",
+  "description": "A shared little wellness journal made with love.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#fff9f7",
-  "theme_color": "#f8e9ec",
-  "description": "A little wellness journal made with love for Khwla.",
+  "theme_color": "#f8e9ed",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }

@@ -53,3 +53,20 @@ This version does not set a custom session-expiry timer. It uses Firebase Authen
 - Khizar replaces generic "You/Your" labels in the interface.
 - Custom inline cup illustrations are used for the drink counters, including coffee and black tea.
 - Meetha entries and dropdowns have upgraded styling.
+
+
+## Excel export fix
+The Excel export now loads ExcelJS from esm.sh and resolves the Workbook constructor from either the default or named module export. If the export button is used, an internet connection is required to load the library.
+
+## Install Bloom as an app (PWA)
+
+The package now includes `manifest.webmanifest`, `service-worker.js`, `icon.svg`, and 192px/512px app icons. Upload all of these files and the updated `index.html` to the same GitHub Pages folder (the repository root, alongside the existing deployment files). Keep the `icons` folder and its two PNG files intact.
+
+After GitHub Pages finishes deploying, open the HTTPS site:
+- **Android / Chrome:** tap **Install Bloom** when it appears, or use the browser menu and choose **Install app** / **Add to Home screen**.
+- **iPhone / Safari:** tap **Share**, then **Add to Home Screen**. iOS does not expose the same automatic install prompt as Chrome, so the app displays the manual steps.
+- **Desktop Chrome / Edge:** use **Install Bloom** or the install icon in the address bar.
+
+The app opens in a standalone window after installation. The service worker caches the app shell; Firebase sign-in, saving and loading records, and Excel export still need an internet connection. The install option requires the site to be served over HTTPS (GitHub Pages provides HTTPS).
+
+If you already had Bloom installed, close and reopen it after deployment so the updated app shell can install. Browser caching may delay the new install prompt briefly.
