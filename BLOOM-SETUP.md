@@ -38,3 +38,18 @@ Keep `.github/workflows/deploy-pages.yml`.
 7. Save a test day's entries and download the Excel workbook.
 
 The Excel export loads ExcelJS from jsDelivr, so an internet connection is required when exporting.
+
+
+## Login session duration
+The current code uses Firebase Authentication's default browser persistence because it calls `getAuth(app)` without setting a different persistence mode. In supported browsers, Firebase's default is local persistence: signing in normally keeps the session across browser restarts until the user signs out, browser/site data is cleared, or the authentication session is otherwise invalidated. The app does not configure a fixed session-expiry timer.
+
+
+## Login session expiry
+This version does not set a custom session-expiry timer. It uses Firebase Authentication's default browser persistence (`local` persistence in supported browsers). That means the shared account normally remains signed in after closing and reopening the browser, until someone signs out, clears site/browser data, or the account/session is otherwise invalidated. Firebase ID tokens are short-lived (about one hour) and the Firebase SDK refreshes them automatically while the refresh session remains valid; that one-hour token lifetime is not the user's sign-in expiry timer.
+
+## Latest requested UI refinements
+- Generic login heading: no Khwla name on the login screen.
+- Khwla's affectionate note remains visible after sign-in.
+- Khizar replaces generic "You/Your" labels in the interface.
+- Custom inline cup illustrations are used for the drink counters, including coffee and black tea.
+- Meetha entries and dropdowns have upgraded styling.

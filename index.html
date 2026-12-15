@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8e9ed">
   <meta name="description" content="A shared little wellness journal made with love.">
-  <title>Bloom, my Khwla ♡</title>
+  <title>Bloom — Our little world ♡</title>
   <link rel="icon" href="./icon.svg">
   <style>
     :root {
@@ -389,6 +389,182 @@
       margin: 27px 0 5px
     }
 
+    .love-note {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #fff1f5, #fffaf5 58%, #eef5fd);
+      border: 1px solid #f4dce5;
+      padding: 21px
+    }
+
+    .love-note h2 {
+      font-size: 25px;
+      margin: 8px 0;
+      color: #9c637a
+    }
+
+    .love-note p {
+      font: italic 14px/1.75 Georgia, serif;
+      color: #876c76;
+      max-width: 680px;
+      margin: 0
+    }
+
+    .love-flower {
+      position: absolute;
+      right: 15px;
+      top: 4px;
+      font-size: 55px;
+      color: #e8b8c8;
+      opacity: .7
+    }
+
+    .love-signoff {
+      font: italic 14px Georgia, serif;
+      color: #a66c83;
+      margin-top: 12px
+    }
+
+    .meetha-card {
+      background: linear-gradient(145deg, #fffdfc, #fff5f8 55%, #f4f8ff);
+      border-color: #f4e1e8
+    }
+
+    .meetha-intro {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 2px 2px 15px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #e9d5de
+    }
+
+    .meetha-art {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: #fbe8ef;
+      display: grid;
+      place-items: center;
+      font-size: 24px
+    }
+
+    .meetha-intro h3 {
+      font: 18px Georgia, serif;
+      color: #96647a
+    }
+
+    #sweetRows {
+      display: grid;
+      gap: 12px
+    }
+
+    .sweet-row {
+      display: grid;
+      grid-template-columns: 145px 1.2fr .55fr 1.1fr 36px;
+      gap: 8px;
+      align-items: center;
+      padding: 12px;
+      background: linear-gradient(120deg, #fff7f8, #f8fbff);
+      border: 1px solid #f1e1e7;
+      border-radius: 16px
+    }
+
+    .sweet-row:before {
+      content: "🍰";
+      font-size: 21px;
+      display: none
+    }
+
+    .sweet-row .field {
+      background: #fff;
+      border-color: #eedde4
+    }
+
+    .sweet-row .remove {
+      height: 39px;
+      font-size: 18px
+    }
+
+    select.field {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 38px;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A66F85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      box-shadow: 0 2px 7px #79515c0a;
+      cursor: pointer
+    }
+
+    select.field:focus {
+      border-color: #d99bb0;
+      outline: 0;
+      box-shadow: 0 0 0 3px #d99bb026
+    }
+
+    .meal-card select.field {
+      font-weight: 650;
+      background-color: #fffafc
+    }
+
+    .khwla .meal-card select.field {
+      border-color: #efd5df
+    }
+
+    .you .meal-card select.field {
+      border-color: #d7e4f2;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23527DA9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    }
+
+    .drink-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none
+    }
+
+    .drink-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .khwla .drink-icon {
+      color: #b96f89
+    }
+
+    .you .drink-icon {
+      color: #638db8
+    }
+
+    @media(max-width:650px) {
+      .sweet-row {
+        grid-template-columns: 1fr .55fr;
+        gap: 7px
+      }
+
+      .sweet-row [data-sweet-person] {
+        grid-column: 1/3
+      }
+
+      .sweet-row .sweet-notes {
+        grid-column: 1/3
+      }
+
+      .sweet-row .remove {
+        grid-column: 2;
+        justify-self: end
+      }
+    }
+
     @media(max-width:650px) {
       .people {
         grid-template-columns: 1fr
@@ -422,15 +598,14 @@
   <main class="wrap">
     <header class="hero">
       <div class="eyebrow">a little world made with love</div>
-      <h1>Bloom, my<br>Khwla ♡</h1>
-      <p>For my Cherry Blossom, my Sunflower, my Sweetheart — a little place for our everyday moments, our favourite
-        drinks, our meals and the sweet things we share.</p>
+      <h1>Bloom ♡</h1>
+      <p>A shared little journal for everyday habits, favourite drinks, meals and sweet moments.</p>
       <div class="date-line" id="todayLabel"></div>
     </header>
 
     <section id="authPanel" class="card auth">
-      <h2>Welcome, Khwla ♡</h2>
-      <p class="tiny" style="text-align:center">A little world made with love, just for you.</p>
+      <h2>Welcome to Bloom ♡</h2>
+      <p class="tiny" style="text-align:center">A little world made with love.</p>
       <input class="field" id="email" type="email" placeholder="Email address" autocomplete="username">
       <input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password">
       <div class="btnline">
@@ -442,6 +617,16 @@
 
     <div id="app" class="hidden">
       <section class="section">
+        <div class="card love-note">
+          <div class="love-flower">✿</div>
+          <div class="eyebrow">a little note for Khwla</div>
+          <h2>My Cherry Blossom, my Sunflower ♡</h2>
+          <p>My sweetest Khwla, this little space is a reminder of how much you are loved. Every cup, every meal and
+            every little moment matters to me because it is part of your day. I hope this always makes you smile.</p>
+          <div class="love-signoff">Always cheering for you, my sweetheart ♡</div>
+        </div>
+      </section>
+      <section class="section">
         <div class="section-head">
           <div>
             <h2>Our little day ♡</h2>
@@ -451,7 +636,7 @@
         <div class="card">
           <div class="tiny">Today's date</div>
           <h3 id="entryDate" style="font:20px Georgia,serif;margin-top:4px"></h3>
-          <div class="tiny">Both of you share this journal. Khwla's entries are pink; yours are blue.</div>
+          <div class="tiny">Our shared journal. Khwla's entries are pink; Khizar's entries are blue.</div>
         </div>
       </section>
 
@@ -459,7 +644,7 @@
         <div class="section-head">
           <div>
             <h2>Our drinks ☕</h2>
-            <div class="sub">Record how many cups each of you had today.</div>
+            <div class="sub">Record how many cups Khwla and Khizar had today.</div>
           </div>
         </div>
         <div class="people">
@@ -475,7 +660,7 @@
           </div>
           <div class="person you">
             <div class="person-title"><span class="heart">♡</span>
-              <h3>Your little diary</h3>
+              <h3>Khizar's little diary</h3>
             </div>
             <div class="drink-grid" id="youDrinks"></div>
             <label class="checkline"><input type="checkbox" id="youNoChai"> No chai today ♡</label>
@@ -490,7 +675,7 @@
         <div class="section-head">
           <div>
             <h2>Our three little meals 🥗</h2>
-            <div class="sub">Add what you ate, or mark a meal as skipped.</div>
+            <div class="sub">Each of you can record your own meal or mark it as skipped.</div>
           </div>
         </div>
         <div class="people">
@@ -502,7 +687,7 @@
           </div>
           <div class="person you">
             <div class="person-title"><span class="heart">♡</span>
-              <h3>Your meals</h3>
+              <h3>Khizar's meals</h3>
             </div>
             <div class="meal-grid" id="mealGridYou" style="grid-template-columns:1fr"></div>
           </div>
@@ -516,9 +701,15 @@
             <div class="sub">A little record of the sweet things we enjoyed.</div>
           </div>
         </div>
-        <div class="card">
+        <div class="card meetha-card">
+          <div class="meetha-intro"><span class="meetha-art">🍓</span>
+            <div>
+              <h3>Something sweet to remember</h3>
+              <div class="tiny">Cake, mithai, chocolate or any little treat — add it here.</div>
+            </div>
+          </div>
           <div id="sweetRows"></div>
-          <div class="btnline"><button class="btn soft" id="addSweet">+ Add a meetha moment</button></div>
+          <div class="btnline"><button class="btn soft" id="addSweet">＋ Add a meetha moment</button></div>
         </div>
       </section>
 
@@ -555,7 +746,13 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const $ = id => document.getElementById(id);
-    const DRINKS = [{key: "chai", label: "Chai", emoji: "☕"}, {key: "coffee", label: "Coffee", emoji: "🧋"}, {key: "greenTea", label: "Green tea", emoji: "🍵"}, {key: "blackTea", label: "Black tea", emoji: "🫖"}];
+    const CUP_ICONS = {
+      chai: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M7 5c-1 1 1 1.5 0 2.5M12 4c-1 1 1 1.5 0 2.5"/></svg>',
+      coffee: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 5c-1 1 1 1.5 0 2.5M12 4c-1 1 1 1.5 0 2.5"/></svg>',
+      greenTea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M10 8c0-2 2-2 2-4M8 8c0-1 1-1.5 1-2.5"/></svg>',
+      blackTea: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-5ZM17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7 7h8"/></svg>'
+    };
+    const DRINKS = [{key: "chai", label: "Chai"}, {key: "coffee", label: "Coffee"}, {key: "greenTea", label: "Green tea"}, {key: "blackTea", label: "Black tea"}];
     const MEALS = [{key: "breakfast", label: "Breakfast", emoji: "🌞"}, {key: "lunch", label: "Lunch", emoji: "🥗"}, {key: "dinner", label: "Dinner", emoji: "🌙"}];
     const todayKey = () => new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
     const niceDate = () => new Intl.DateTimeFormat("en-PK", {timeZone: "Asia/Karachi", weekday: "long", day: "numeric", month: "long", year: "numeric"}).format(new Date());
@@ -584,7 +781,7 @@
       const root = $(personKey + "Drinks");
       root.innerHTML = DRINKS.map(d => {
         const count = Number(dayData.people[personKey].drinks[d.key] || 0);
-        return `<div class="drink"><span>${d.emoji}</span><span class="drink-name">${d.label}</span><div class="stepper"><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="-1" aria-label="Decrease ${d.label}">−</button><span class="count">${count}</span><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="1" aria-label="Increase ${d.label}">+</button></div></div>`;
+        return `<div class="drink"><span class="drink-icon">${CUP_ICONS[d.key]}</span><span class="drink-name">${d.label}</span><div class="stepper"><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="-1" aria-label="Decrease ${d.label}">−</button><span class="count">${count}</span><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="1" aria-label="Increase ${d.label}">+</button></div></div>`;
       }).join("");
       root.querySelectorAll("button[data-drink]").forEach(btn => btn.addEventListener("click", () => {
         const p = btn.dataset.person, k = btn.dataset.drink, delta = Number(btn.dataset.delta);
@@ -604,7 +801,7 @@
           <option value="completed" ${item.status === "completed" ? "selected" : ""}>Completed</option>
           <option value="skipped" ${item.status === "skipped" ? "selected" : ""}>Skipped</option>
         </select>
-        <textarea class="field" rows="3" data-person-meal-details="${personKey}:${m.key}" placeholder="What did ${personKey === "khwla" ? "Khwla" : "you"} eat? (optional)">${escapeHtml(item.details || "")}</textarea>
+        <textarea class="field" rows="3" data-person-meal-details="${personKey}:${m.key}" placeholder="What did ${personKey === "khwla" ? "Khwla" : "Khizar"} eat? (optional)">${escapeHtml(item.details || "")}</textarea>
       </div>`;
       }).join("");
       root.querySelectorAll("[data-person-meal-status]").forEach(el => el.addEventListener("change", () => {
@@ -625,8 +822,8 @@
       dayData.sweets.forEach((sweet, index) => {
         const row = document.createElement("div");
         row.className = "sweet-row";
-        row.innerHTML = `<select class="field" data-sweet-person="${index}"><option value="khwla" ${sweet.person !== "you" ? "selected" : ""}>Khwla (pink)</option><option value="you" ${sweet.person === "you" ? "selected" : ""}>You (blue)</option></select>
-        <input class="field" data-sweet-name="${index}" placeholder="What sweet?" value="${escapeHtml(sweet.name || "")}">
+        row.innerHTML = `<select class="field" data-sweet-person="${index}"><option value="khwla" ${sweet.person !== "you" ? "selected" : ""}>♡ Khwla</option><option value="you" ${sweet.person === "you" ? "selected" : ""}>♡ Khizar</option></select>
+        <input class="field" data-sweet-name="${index}" placeholder="🍰 What meetha did you have?" value="${escapeHtml(sweet.name || "")}">
         <input class="field" data-sweet-qty="${index}" type="number" min="1" max="100" value="${Number(sweet.quantity || 1)}" aria-label="Quantity">
         <input class="field sweet-notes" data-sweet-notes="${index}" placeholder="Notes (optional)" value="${escapeHtml(sweet.notes || "")}">
         <button class="remove" type="button" data-remove-sweet="${index}" aria-label="Remove sweet">×</button>`;
@@ -732,7 +929,7 @@
         const daily = wb.addWorksheet("Daily Log");
         setupSheet(daily, ["Date", "Person", "Chai (cups)", "Coffee (cups)", "Green tea (cups)", "Black tea (cups)", "No chai today", "Water (glasses)", "Breakfast", "Breakfast details", "Lunch", "Lunch details", "Dinner", "Dinner details", "Meetha", "Quantity", "Meetha notes"], [15, 14, 13, 14, 16, 16, 15, 16, 16, 28, 16, 28, 16, 28, 22, 12, 28], pink);
         for (const entry of rows) {
-          for (const [person, label, fill] of [["khwla", "Khwla", pink], ["you", "You", blue]]) {
+          for (const [person, label, fill] of [["khwla", "Khwla", pink], ["you", "Khizar", blue]]) {
             const p = entry.people?.[person] || {};
             const drinks = p.drinks || {};
             const meal = p.meals || {};
@@ -749,14 +946,14 @@
         }
         const drinksSheet = wb.addWorksheet("Drinks Summary");
         setupSheet(drinksSheet, ["Person", "Drink", "Total cups"], [20, 24, 18], blue);
-        for (const [person, label] of [["khwla", "Khwla"], ["you", "You"]]) {
+        for (const [person, label] of [["khwla", "Khwla"], ["you", "Khizar"]]) {
           for (const d of DRINKS) {
             const total = rows.reduce((sum, r) => sum + Number(r.people?.[person]?.drinks?.[d.key] || 0), 0);
             drinksSheet.addRow([label, d.label, total]);
           }
         }
         const waterSheet = wb.addWorksheet("Water Summary");
-        setupSheet(waterSheet, ["Date", "Khwla — glasses", "You — glasses", "Combined glasses"], [18, 22, 20, 22], blue);
+        setupSheet(waterSheet, ["Date", "Khwla — glasses", "Khizar — glasses", "Combined glasses"], [18, 22, 20, 22], blue);
         rows.forEach(r => {
           const a = Number(r.people?.khwla?.water || 0), b = Number(r.people?.you?.water || 0);
           waterSheet.addRow([r.date, a, b, a + b]);
@@ -765,11 +962,11 @@
         setupSheet(mealSheet, ["Date", "Person", "Breakfast status", "Breakfast details", "Lunch status", "Lunch details", "Dinner status", "Dinner details"], [18, 14, 20, 30, 20, 30, 20, 30], pink);
         rows.forEach(r => ["khwla", "you"].forEach(person => {
           const m = r.people?.[person]?.meals || {};
-          mealSheet.addRow([r.date, person === "khwla" ? "Khwla" : "You", m.breakfast?.status || "Not recorded", m.breakfast?.details || "", m.lunch?.status || "Not recorded", m.lunch?.details || "", m.dinner?.status || "Not recorded", m.dinner?.details || ""]);
+          mealSheet.addRow([r.date, person === "khwla" ? "Khwla" : "Khizar", m.breakfast?.status || "Not recorded", m.breakfast?.details || "", m.lunch?.status || "Not recorded", m.lunch?.details || "", m.dinner?.status || "Not recorded", m.dinner?.details || ""]);
         }));
         const sweetSheet = wb.addWorksheet("Meetha Moments");
         setupSheet(sweetSheet, ["Date", "Person", "Sweet", "Quantity", "Notes"], [18, 14, 28, 14, 38], pink);
-        rows.forEach(r => (r.sweets || []).forEach(s => sweetSheet.addRow([r.date, s.person === "you" ? "You" : "Khwla", s.name, s.quantity || 1, s.notes || ""])));
+        rows.forEach(r => (r.sweets || []).forEach(s => sweetSheet.addRow([r.date, s.person === "you" ? "Khizar" : "Khwla", s.name, s.quantity || 1, s.notes || ""])));
         const summary = wb.addWorksheet("Our Summary", 0);
         summary.mergeCells("A1:D1");
         summary.getCell("A1").value = "Bloom — Our little memories ♡";
@@ -778,7 +975,7 @@
         summary.getRow(1).height = 38;
         summary.addRow(["A little look at the moments we've saved", "", "", ""]);
         summary.addRow([]);
-        summary.addRow(["Metric", "Khwla", "You", "Together"]);
+        summary.addRow(["Metric", "Khwla", "Khizar", "Together"]);
         styleHeader(summary, 4, pink);
         const metrics = [
           ["Chai cups", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.drinks?.chai || 0), 0)],
