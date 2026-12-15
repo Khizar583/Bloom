@@ -3,25 +3,24 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f8e9ec">
-  <meta name="description" content="A little wellness journal made with love for Khwla.">
-  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8e9ed">
+  <meta name="description" content="A shared little wellness journal made with love.">
+  <title>Bloom, my Khwla ♡</title>
   <link rel="icon" href="./icon.svg">
-  <title>Bloom, My Love ♡</title>
   <style>
     :root {
-      --ink: #654b53;
-      --muted: #987d84;
-      --pink: #d98fa3;
-      --dark: #a85f76;
-      --rose: #f8e9ec;
-      --cream: #fffaf6;
-      --lav: #f0eaf7;
-      --sage: #e8f0e8;
-      --blue: #e8f2f6;
-      --line: #f0dfe3;
-      --shadow: 0 10px 30px #754b5812
+      --pink: #d98fa8;
+      --pink-dark: #a95f7a;
+      --pink-soft: #faeaf0;
+      --blue: #83a9d0;
+      --blue-dark: #527da9;
+      --blue-soft: #eaf2fb;
+      --ink: #604b54;
+      --muted: #927d85;
+      --cream: #fffaf7;
+      --line: #efdee4;
+      --shadow: 0 9px 28px #754b5810;
     }
 
     * {
@@ -30,15 +29,15 @@
 
     body {
       margin: 0;
-      background: linear-gradient(180deg, #fff9f7, #fbf1f1 60%, #f8f4f7);
+      background: linear-gradient(180deg, #fff9f7, #fbf1f2 58%, #f4f6fb);
       color: var(--ink);
       font-family: ui-rounded, "Avenir Next", system-ui, sans-serif
     }
 
     button,
     input,
-    select,
-    textarea {
+    textarea,
+    select {
       font: inherit
     }
 
@@ -47,15 +46,15 @@
     }
 
     .wrap {
-      max-width: 800px;
+      max-width: 900px;
       margin: auto;
-      padding: 15px 13px 100px
+      padding: 18px 14px 50px
     }
 
     .hero {
-      padding: 25px 21px;
+      padding: 27px 23px;
       border-radius: 27px;
-      background: linear-gradient(135deg, #f9e6eb, #fff2ed 55%, #f0eaf7);
+      background: linear-gradient(125deg, #f9e5eb, #fff5ef 52%, #eaf1fa);
       box-shadow: var(--shadow);
       position: relative;
       overflow: hidden
@@ -64,437 +63,356 @@
     .hero:after {
       content: "✿";
       position: absolute;
-      right: 7px;
-      top: -25px;
+      right: 12px;
+      top: -29px;
       font-size: 120px;
-      color: #fff8
+      color: #fff9
     }
 
     .eyebrow {
       font-size: 10px;
-      letter-spacing: .2em;
+      letter-spacing: .19em;
       text-transform: uppercase;
-      color: var(--dark);
+      color: var(--pink-dark);
       font-weight: 800
     }
 
     h1 {
-      font: 500 clamp(34px, 9vw, 48px)/1.05 Georgia, serif;
-      color: #875665;
+      font: 500 clamp(34px, 8vw, 49px)/1.05 Georgia, serif;
+      color: #87576a;
       margin: 12px 0 8px
     }
 
     .hero p {
       font-size: 13px;
-      line-height: 1.55;
-      color: #8d6d77;
-      max-width: 410px;
+      line-height: 1.6;
+      color: #8d6e79;
+      max-width: 530px;
       margin: 0
     }
 
-    .date {
-      font-size: 11px;
-      color: #9a7781;
-      margin-top: 14px
+    .date-line {
+      font-size: 12px;
+      color: #9b7b86;
+      margin-top: 15px
     }
 
     h2 {
-      font: 500 23px Georgia, serif;
+      font: 500 24px Georgia, serif;
       color: #805665;
       margin: 0
     }
 
-    .section {
-      margin-top: 25px;
-      scroll-margin-top: 12px
+    h3 {
+      font-size: 14px;
+      margin: 0
     }
 
-    .head {
+    .section {
+      margin-top: 23px
+    }
+
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: end;
-      margin: 0 2px 11px;
-      gap: 8px
+      gap: 10px;
+      margin: 0 2px 11px
     }
 
     .sub,
     .tiny {
       font-size: 11px;
       color: var(--muted);
+      line-height: 1.5;
       margin-top: 4px
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px
-    }
-
     .card {
-      background: #ffffffd9;
+      background: #ffffffdf;
       border: 1px solid #fff;
-      border-radius: 20px;
-      padding: 15px;
+      border-radius: 21px;
+      padding: 16px;
       box-shadow: var(--shadow)
     }
 
-    .stat {
-      min-height: 106px
+    .people {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
     }
 
-    .stat .emoji {
-      font-size: 20px
+    .person {
+      border-radius: 19px;
+      padding: 15px;
+      border: 1px solid transparent
     }
 
-    .num {
-      font: 500 29px Georgia, serif;
-      color: #9c6275;
-      margin: 7px 0 2px
+    .person.khwla {
+      background: linear-gradient(145deg, #fff5f7, #fae8ef);
+      border-color: #f5dce5
     }
 
-    .label {
+    .person.you {
+      background: linear-gradient(145deg, #f5f9ff, #eaf2fb);
+      border-color: #dce8f6
+    }
+
+    .person-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 13px
+    }
+
+    .person-title .heart {
+      font-size: 21px
+    }
+
+    .khwla .person-title {
+      color: var(--pink-dark)
+    }
+
+    .you .person-title {
+      color: var(--blue-dark)
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 750;
+      margin: 12px 0 5px;
+      color: #826c75
+    }
+
+    .drink-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .drink {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #ffffffc9;
+      border: 1px solid #fff;
+      border-radius: 12px;
+      padding: 8px
+    }
+
+    .drink-name {
+      font-size: 11px;
+      font-weight: 700;
+      flex: 1
+    }
+
+    .count {
       font-size: 12px;
-      font-weight: 750
+      font-weight: 800;
+      min-width: 15px;
+      text-align: center
     }
 
-    .wide {
-      grid-column: 1/-1
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .stepper button {
+      border: 0;
+      border-radius: 8px;
+      width: 25px;
+      height: 25px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800
+    }
+
+    .khwla .stepper button {
+      color: var(--pink-dark)
+    }
+
+    .you .stepper button {
+      color: var(--blue-dark)
+    }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      margin-top: 11px
+    }
+
+    input[type=checkbox] {
+      accent-color: var(--pink-dark);
+      width: 16px;
+      height: 16px
+    }
+
+    .you input[type=checkbox] {
+      accent-color: var(--blue-dark)
+    }
+
+    .water-row {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .water-row input {
+      width: 90px
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
+      background: #fffdfc;
+      color: var(--ink);
+      font-size: 13px;
+      outline: none
+    }
+
+    .field:focus {
+      border-color: #d69aad;
+      box-shadow: 0 0 0 3px #d69aad20
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px
+    }
+
+    .meal-card {
+      background: #fffdfc;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 12px
+    }
+
+    .meal-card .field {
+      margin-top: 7px
+    }
+
+    .meal-card select {
+      margin-top: 7px
+    }
+
+    .sweet-row {
+      display: grid;
+      grid-template-columns: 1.1fr .6fr 1.2fr auto;
+      gap: 7px;
+      margin-top: 8px;
+      align-items: center
     }
 
     .btn {
       border: 0;
       border-radius: 12px;
-      padding: 10px 13px;
-      background: #f5e3e8;
-      color: #92586b;
+      padding: 11px 15px;
+      background: #f4e3e9;
+      color: #92586d;
       font-weight: 750;
       font-size: 12px
     }
 
-    .primary {
-      background: #bd788d;
+    .btn.primary {
+      background: #b9788f;
       color: white
     }
 
-    .soft {
-      background: #f1edf6;
-      color: #806b91
+    .btn.blue {
+      background: #7299c1;
+      color: white
+    }
+
+    .btn.soft {
+      background: #eef2f8;
+      color: #587da5
     }
 
     .btnline {
       display: flex;
-      gap: 8px;
+      gap: 9px;
       flex-wrap: wrap;
-      margin-top: 10px
+      margin-top: 13px
     }
 
-    .field {
-      width: 100%;
-      border: 1px solid #f0e1e5;
-      border-radius: 11px;
-      padding: 10px;
-      background: #fffdfc;
-      color: var(--ink);
-      margin-top: 5px;
-      font-size: 13px
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      gap: 9px
-    }
-
-    .between {
-      justify-content: space-between
-    }
-
-    .progress {
-      height: 8px;
-      background: #f4e8eb;
-      border-radius: 20px;
-      overflow: hidden;
-      margin: 10px 0
-    }
-
-    .progress span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, #d98fa3, #b89bcf);
-      width: 0
-    }
-
-    .tea-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 12px
-    }
-
-    .tea-choice {
-      background: #fffafa;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 11px;
-      text-align: left;
-      color: var(--ink);
-      font-size: 12px
-    }
-
-    .tea-choice strong {
-      display: block;
-      margin-top: 5px
-    }
-
-    .tea-choice.active {
-      border-color: #d28da1;
-      background: #fff0f3
-    }
-
-    .glasses {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 12px
-    }
-
-    .glass {
-      min-height: 47px;
-      border: 1px solid #dceaf0;
-      background: #f4fafc;
-      border-radius: 12px;
-      color: #7daabd;
-      font-size: 18px
-    }
-
-    .glass.filled {
-      background: #dceef4;
-      border-color: #b9d9e4;
-      color: #47859c
-    }
-
-    .meal {
-      padding: 12px 0;
-      border-bottom: 1px solid #f3e9eb
-    }
-
-    .meal:last-child {
-      border: 0
-    }
-
-    .meal-top {
-      display: flex;
-      align-items: center;
-      gap: 10px
-    }
-
-    .meal-emoji {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: #fbf0e7;
-      display: grid;
-      place-items: center;
-      font-size: 20px
-    }
-
-    .meal-title {
-      flex: 1;
-      font-size: 13px;
-      font-weight: 750
+    .remove {
+      border: 0;
+      background: #f8edf0;
+      color: #a65e78;
+      border-radius: 9px;
+      padding: 9px 10px
     }
 
     .status {
       font-size: 11px;
-      color: var(--muted)
+      margin-top: 8px;
+      min-height: 16px
     }
 
-    .meal-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin: 9px 0 0 50px
-    }
-
-    .meal-actions button {
-      padding: 7px 9px;
-      font-size: 11px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      color: var(--ink)
-    }
-
-    .meal-actions button.selected {
-      background: #e8f0e8;
-      border-color: #9cbba2
-    }
-
-    .meal input {
-      margin: 8px 0 0 50px;
-      width: calc(100% - 50px)
-    }
-
-    .note {
-      background: linear-gradient(135deg, #f9eaf0, #f3eef8);
-      border-radius: 21px;
-      padding: 18px
-    }
-
-    .note-label {
-      font-size: 10px;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: #a66e82;
-      font-weight: 800
-    }
-
-    .note p {
-      font: italic 18px/1.5 Georgia, serif;
-      color: #805665;
-      margin: 10px 0
-    }
-
-    .note small {
-      color: #a47e8a
-    }
-
-    .daygrid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 12px
-    }
-
-    .day {
-      background: #f8f2f3;
-      border-radius: 10px;
-      text-align: center;
-      padding: 8px 2px;
-      font-size: 10px;
-      color: #a58b92
-    }
-
-    .day b {
-      display: block;
-      font-size: 15px;
-      margin-top: 5px
-    }
-
-    .day.done {
-      background: #e8f0e8;
-      color: #64856a
-    }
-
-    .list {
-      display: grid;
-      gap: 8px
-    }
-
-    .history-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 0;
-      border-bottom: 1px solid #f2e7e9;
-      font-size: 12px
-    }
-
-    .history-row:last-child {
-      border: 0
-    }
-
-    .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 5;
-      background: #fffaf7ed;
-      backdrop-filter: blur(14px);
-      border-top: 1px solid #f0e2e5;
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      padding: 8px 3px calc(8px + env(safe-area-inset-bottom))
-    }
-
-    .nav button {
-      border: 0;
-      background: none;
-      color: #a2868e;
-      font-size: 9px;
-      display: grid;
-      gap: 3px;
-      justify-items: center;
-      min-width: 55px
-    }
-
-    .nav span {
-      font-size: 18px
-    }
-
-    .nav button.active {
-      color: #ad667d;
-      font-weight: 800
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 80px;
-      transform: translateX(-50%);
-      background: #72515d;
-      color: white;
-      padding: 10px 15px;
+    .export-card {
+      background: linear-gradient(120deg, #faedf1, #eef4fb);
+      border: 1px solid #fff;
       border-radius: 20px;
-      font-size: 12px;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 9;
-      transition: opacity .2s
+      padding: 17px
     }
 
-    .toast.show {
-      opacity: 1
+    .auth {
+      max-width: 420px;
+      margin: 24px auto
+    }
+
+    .auth h2 {
+      text-align: center;
+      margin-bottom: 8px
+    }
+
+    .auth .field {
+      margin-top: 9px
     }
 
     .hidden {
       display: none !important
     }
 
-    .auth {
-      max-width: 420px;
-      margin: 25px auto
+    .footer {
+      text-align: center;
+      color: #a48791;
+      font: italic 15px Georgia, serif;
+      margin: 27px 0 5px
     }
 
-    .auth h2 {
-      margin-bottom: 10px
-    }
+    @media(max-width:650px) {
+      .people {
+        grid-template-columns: 1fr
+      }
 
-    .auth .field {
-      margin-bottom: 9px
-    }
+      .meal-grid {
+        grid-template-columns: 1fr
+      }
 
-    @media(min-width:620px) {
+      .sweet-row {
+        grid-template-columns: 1fr .6fr
+      }
+
+      .sweet-row .sweet-notes {
+        grid-column: 1/3
+      }
+
+      .sweet-row .remove {
+        grid-column: 2;
+        justify-self: end
+      }
+
       .wrap {
-        padding: 25px 20px 110px
-      }
-
-      .hero {
-        padding: 34px
-      }
-
-      .card {
-        padding: 18px
-      }
-
-      .grid {
-        gap: 13px
-      }
-
-      .nav button {
-        min-width: 70px
+        padding: 13px 11px 35px
       }
     }
   </style>
@@ -503,220 +421,128 @@
 <body>
   <main class="wrap">
     <header class="hero">
-      <div class="eyebrow">a little space made with love</div>
+      <div class="eyebrow">a little world made with love</div>
       <h1>Bloom, my<br>Khwla ♡</h1>
-      <p>For my Cherry Blossom, my Sunflower, my Sweetheart — a gentle place to care for yourself, one little moment at
-        a time.</p>
-      <div class="date" id="today"></div>
+      <p>For my Cherry Blossom, my Sunflower, my Sweetheart — a little place for our everyday moments, our favourite
+        drinks, our meals and the sweet things we share.</p>
+      <div class="date-line" id="todayLabel"></div>
     </header>
 
     <section id="authPanel" class="card auth">
       <h2>Welcome, Khwla ♡</h2>
-      <p class="tiny">Sign in to keep your journal safe and synced across devices. Use the same account on both phones
-        if you want to share the journal.</p>
+      <p class="tiny" style="text-align:center">A little world made with love, just for you.</p>
       <input class="field" id="email" type="email" placeholder="Email address" autocomplete="username">
-      <input class="field" id="password" type="password" placeholder="Password (at least 6 characters)"
-        autocomplete="current-password">
-      <div class="btnline"><button class="btn primary" id="signIn">Sign in</button><button class="btn"
-          id="signUp">Create account</button></div>
-      <div class="tiny" id="authMessage" aria-live="polite"></div>
+      <input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password">
+      <div class="btnline">
+        <button class="btn primary" id="signIn">Enter our little world ♡</button>
+        <button class="btn" id="signUp">Create account</button>
+      </div>
+      <div class="status" id="authMessage" aria-live="polite"></div>
     </section>
 
     <div id="app" class="hidden">
-      <section class="section" id="dashboard">
-        <div class="head">
+      <section class="section">
+        <div class="section-head">
           <div>
-            <h2>Your little progress</h2>
-            <div class="sub">Little steps are still lovely steps.</div>
+            <h2>Our little day ♡</h2>
+            <div class="sub">A simple check-in for today. Save it whenever you're ready.</div>
           </div><button class="btn" id="signOut">Sign out</button>
         </div>
-        <div class="grid">
-          <div class="card stat">
-            <div class="emoji">☕</div>
-            <div class="num" id="lifeChaiFree">0</div>
-            <div class="label">Chai-free days</div>
-            <div class="tiny">days recorded without chai</div>
+        <div class="card">
+          <div class="tiny">Today's date</div>
+          <h3 id="entryDate" style="font:20px Georgia,serif;margin-top:4px"></h3>
+          <div class="tiny">Both of you share this journal. Khwla's entries are pink; yours are blue.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Our drinks ☕</h2>
+            <div class="sub">Record how many cups each of you had today.</div>
           </div>
-          <div class="card stat">
-            <div class="emoji">☕</div>
-            <div class="num" id="lifeChaiCups">0</div>
-            <div class="label">Chai cups</div>
-            <div class="tiny">lifetime total</div>
+        </div>
+        <div class="people">
+          <div class="person khwla">
+            <div class="person-title"><span class="heart">♡</span>
+              <h3>Khwla's little diary</h3>
+            </div>
+            <div class="drink-grid" id="khwlaDrinks"></div>
+            <label class="checkline"><input type="checkbox" id="khwlaNoChai"> No chai today ♡</label>
+            <label class="field-label" for="khwlaWater">Water glasses</label>
+            <div class="water-row"><input class="field" id="khwlaWater" type="number" min="0" max="100" value="0"><span
+                class="tiny">glasses</span></div>
           </div>
-          <div class="card stat">
-            <div class="emoji">🍵</div>
-            <div class="num" id="lifeGreen">0</div>
-            <div class="label">Green tea cups</div>
-            <div class="tiny">lifetime total</div>
-          </div>
-          <div class="card stat">
-            <div class="emoji">🫖</div>
-            <div class="num" id="lifeBlack">0</div>
-            <div class="label">Black tea cups</div>
-            <div class="tiny">lifetime total</div>
-          </div>
-          <div class="card stat">
-            <div class="emoji">💧</div>
-            <div class="num" id="lifeWater">0</div>
-            <div class="label">Water glasses</div>
-            <div class="tiny">lifetime total</div>
-          </div>
-          <div class="card stat">
-            <div class="emoji">🥗</div>
-            <div class="num" id="lifeMeals">0</div>
-            <div class="label">Meals completed</div>
-            <div class="tiny">lifetime total</div>
-          </div>
-          <div class="card stat">
-            <div class="emoji">🌷</div>
-            <div class="num" id="lifeMissed">0</div>
-            <div class="label">Meals missed</div>
-            <div class="tiny">with reasons recorded</div>
+          <div class="person you">
+            <div class="person-title"><span class="heart">♡</span>
+              <h3>Your little diary</h3>
+            </div>
+            <div class="drink-grid" id="youDrinks"></div>
+            <label class="checkline"><input type="checkbox" id="youNoChai"> No chai today ♡</label>
+            <label class="field-label" for="youWater">Water glasses</label>
+            <div class="water-row"><input class="field" id="youWater" type="number" min="0" max="100" value="0"><span
+                class="tiny">glasses</span></div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="tea">
-        <div class="head">
+      <section class="section">
+        <div class="section-head">
           <div>
-            <h2>My tea diary ☕</h2>
-            <div class="sub">A kind check-in, never a reason to feel guilty.</div>
+            <h2>Our three little meals 🥗</h2>
+            <div class="sub">Add what you ate, or mark a meal as skipped.</div>
           </div>
         </div>
-        <div class="card"><b style="font-size:13px">What did you drink today, Khwla?</b>
-          <div class="tea-grid">
-            <button class="tea-choice" data-tea="none">🌷<strong>No chai today</strong><span class="tiny">Chai-free
-                day</span></button>
-            <button class="tea-choice" data-tea="green">🍵<strong>Green tea</strong><span class="tiny">Record cups
-                below</span></button>
-            <button class="tea-choice" data-tea="black">🫖<strong>Black tea</strong><span class="tiny">Record cups
-                below</span></button>
-            <button class="tea-choice" data-tea="chai">☕<strong>Chai today</strong><span class="tiny">Honest tracking,
-                no guilt</span></button>
-          </div><label class="tiny" for="teaCups">Number of cups (for green/black/chai)</label><input class="field"
-            id="teaCups" type="number" min="0" max="30" value="1">
-          <div class="btnline"><button class="btn primary" id="saveTea">Save tea check-in</button><span class="tiny"
-              id="teaStatus"></span></div>
+        <div class="people">
+          <div class="person khwla">
+            <div class="person-title"><span class="heart">♡</span>
+              <h3>Khwla's meals</h3>
+            </div>
+            <div class="meal-grid" id="mealGridKhwla" style="grid-template-columns:1fr"></div>
+          </div>
+          <div class="person you">
+            <div class="person-title"><span class="heart">♡</span>
+              <h3>Your meals</h3>
+            </div>
+            <div class="meal-grid" id="mealGridYou" style="grid-template-columns:1fr"></div>
+          </div>
         </div>
       </section>
 
-      <section class="section" id="water">
-        <div class="head">
+      <section class="section">
+        <div class="section-head">
           <div>
-            <h2>A sip for my girl 💧</h2>
-            <div class="sub">Tap each glass when you finish it.</div>
-          </div>
-        </div>
-        <div class="card" style="background:linear-gradient(145deg,#f5fbfd,#fff)">
-          <div class="row between">
-            <div>
-              <div class="num"><span id="todayWater">0</span> <small style="font-size:15px">/ <span
-                    id="waterGoalLabel">8</span></small></div>
-              <div class="tiny">glasses today</div>
-            </div><span style="font-size:35px">🫧</span>
-          </div>
-          <div class="progress"><span id="waterProgress"></span></div>
-          <div class="glasses" id="glasses"></div>
-          <div class="btnline"><button class="btn soft" id="undoWater">Undo</button><button class="btn"
-              id="waterGoal">Change daily goal</button></div>
-        </div>
-      </section>
-
-      <section class="section" id="meals">
-        <div class="head">
-          <div>
-            <h2>Three little meal dates 🍓</h2>
-            <div class="sub">If a meal doesn't happen, tell us why. No judgement.</div>
-          </div>
-        </div>
-        <div class="card" id="mealList"></div>
-      </section>
-
-      <section class="section" id="love">
-        <div class="head">
-          <div>
-            <h2>A note from your person 💌</h2>
-            <div class="sub">A never-ending little collection of love.</div>
-          </div>
-        </div>
-        <div class="note">
-          <div class="note-label">a little reminder for my Khwla</div>
-          <p id="loveText"></p><small>with all my love, always ♡</small>
-          <div class="btnline"><button class="btn" id="newNote">Another note for me ↗</button></div>
-        </div>
-      </section>
-
-      <section class="section" id="history">
-        <div class="head">
-          <div>
-            <h2>Her little history 📖</h2>
-            <div class="sub">Every saved day, all in one place.</div>
+            <h2>Meetha moments 🍰</h2>
+            <div class="sub">A little record of the sweet things we enjoyed.</div>
           </div>
         </div>
         <div class="card">
-          <div class="row between"><label class="tiny" for="historyMonth">Choose month</label><input id="historyMonth"
-              type="month" class="field" style="max-width:165px;margin:0"></div>
-          <div id="historyList" class="list" style="margin-top:12px"></div>
-          <div class="btnline"><button class="btn" id="exportCsv">Download history CSV</button></div>
+          <div id="sweetRows"></div>
+          <div class="btnline"><button class="btn soft" id="addSweet">+ Add a meetha moment</button></div>
         </div>
       </section>
 
-      <section class="section" id="settings">
-        <div class="head">
-          <div>
-            <h2>Little reminders ⚙️</h2>
-            <div class="sub">Set a gentle routine that suits you.</div>
+      <section class="section">
+        <div class="export-card">
+          <h2>Our memories, beautifully kept 📖</h2>
+          <p class="tiny">The app is just for daily entries. Download the Excel workbook whenever you want to see your
+            history, summaries and monthly totals.</p>
+          <div class="btnline">
+            <button class="btn primary" id="saveDay">Save today's little moments ♡</button>
+            <button class="btn blue" id="exportExcel">Download beautiful Excel workbook</button>
           </div>
-        </div>
-        <div class="card list">
-          <b style="font-size:13px">Meal reminders</b>
-          <div class="row between"><label class="tiny">Breakfast</label><input id="breakfastTime" class="field"
-              type="time" value="08:30" style="max-width:130px;margin:0"></div>
-          <div class="row between"><label class="tiny">Lunch</label><input id="lunchTime" class="field" type="time"
-              value="13:00" style="max-width:130px;margin:0"></div>
-          <div class="row between"><label class="tiny">Dinner</label><input id="dinnerTime" class="field" type="time"
-              value="19:30" style="max-width:130px;margin:0"></div>
-          <div class="row between"><label class="tiny">Water reminders start</label><input id="waterStart" class="field"
-              type="time" value="10:00" style="max-width:130px;margin:0"></div>
-          <div class="row between"><label class="tiny">Water reminders end</label><input id="waterEnd" class="field"
-              type="time" value="21:00" style="max-width:130px;margin:0"></div>
-          <div class="row between"><label class="tiny">Water interval</label><select id="waterEvery" class="field"
-              style="max-width:130px;margin:0">
-              <option value="60">1 hour</option>
-              <option value="120" selected>2 hours</option>
-              <option value="180">3 hours</option>
-            </select></div>
-          <div class="row"><input id="mealReminders" type="checkbox" checked><label class="tiny"
-              for="mealReminders">Enable meal reminders</label></div>
-          <div class="row"><input id="waterReminders" type="checkbox" checked><label class="tiny"
-              for="waterReminders">Enable water reminders</label></div>
-          <button class="btn" id="saveSettings">Save reminder schedule</button>
-          <div class="tiny">Timezone: Asia/Karachi. Background push reminders are checked by GitHub Actions about every
-            5 minutes; delivery may be delayed. Enable notifications on each phone.</div>
-          <hr style="border:0;border-top:1px solid var(--line);width:100%">
-          <b style="font-size:13px">Phone notifications</b><button class="btn primary" id="enablePush">Enable
-            notifications on this phone</button>
-          <div class="tiny" id="pushStatus">On iPhone, install this website to the Home Screen first, then open it and
-            enable notifications.</div>
+          <div class="status" id="saveStatus" aria-live="polite"></div>
         </div>
       </section>
     </div>
-    <div class="tiny" style="text-align:center;margin:25px 0">made with infinite love for Khwla ♡</div>
+    <div class="footer">made with infinite love, for Khwla ♡</div>
   </main>
-  <nav class="nav hidden" id="nav"><button class="active" data-target="dashboard"><span>♡</span>Home</button><button
-      data-target="tea"><span>🍵</span>Tea</button><button data-target="water"><span>💧</span>Water</button><button
-      data-target="meals"><span>🍓</span>Meals</button><button
-      data-target="history"><span>📖</span>History</button><button
-      data-target="settings"><span>⚙️</span>Settings</button></nav>
-  <div class="toast" id="toast"></div>
 
   <script type="module">
     import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
     import {getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
     import {getFirestore, doc, setDoc, getDoc, collection, getDocs, serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-    import {getMessaging, getToken, isSupported} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js";
 
-    /* STEP 1: Replace these values with your Firebase Web App config. */
     const firebaseConfig = {
       apiKey: "AIzaSyBmig6cTc1ukySIVQp0XTjPIembJuomE9M",
       authDomain: "bloom-569b8.firebaseapp.com",
@@ -725,90 +551,288 @@
       messagingSenderId: "205129473414",
       appId: "1:205129473414:web:8dee52cd044b58ff60a007"
     };
-    /* STEP 2: Paste the Web Push public VAPID key from Firebase Console. */
-    const VAPID_KEY = "BIIIYU7Tm4sN7PNzQQwmjA1x25E_zqO-sBUcvX-ncOLVWc_yavIjAyThx6iRu_EiOPcGh-pKkGvH_8pvmjU9jdE";
-    const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-    const $ = id => document.getElementById(id); let currentUser = null, days = {}, settings = {timezone: "Asia/Karachi", breakfastTime: "08:30", lunchTime: "13:00", dinnerTime: "19:30", waterStart: "10:00", waterEnd: "21:00", waterEvery: 120, mealReminders: true, waterReminders: true, waterGoal: 8};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = id => document.getElementById(id);
+    const DRINKS = [{key: "chai", label: "Chai", emoji: "☕"}, {key: "coffee", label: "Coffee", emoji: "🧋"}, {key: "greenTea", label: "Green tea", emoji: "🍵"}, {key: "blackTea", label: "Black tea", emoji: "🫖"}];
+    const MEALS = [{key: "breakfast", label: "Breakfast", emoji: "🌞"}, {key: "lunch", label: "Lunch", emoji: "🥗"}, {key: "dinner", label: "Dinner", emoji: "🌙"}];
     const todayKey = () => new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date());
-    const pathDay = k => doc(db, "users", currentUser.uid, "days", k);
-    const blank = () => ({teaType: "", teaCups: 0, water: 0, waterGoal: settings.waterGoal, meals: {breakfast: {status: "pending", reason: "", note: ""}, lunch: {status: "pending", reason: "", note: ""}, dinner: {status: "pending", reason: "", note: ""}}, updatedAt: serverTimestamp()});
-    function toast(s) {$("toast").textContent = s; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2300)}
-    function safeConfig() {return firebaseConfig.apiKey !== "PASTE_API_KEY" && VAPID_KEY !== "PASTE_PUBLIC_VAPID_KEY"}
-    function escapeHtml(s = "") {return String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]))}
-    const nicknames = ["My Cherry", "My Blossom", "My Sunflower", "My Sweetheart", "My Moon", "My MoonFlower", "My Pearl", "My Dove", "My Dovey Dove", "My Cutie", "My Janeman", "My Dilrubaaaaaa", "Meri Pyaaaariiiii Khwlaaaaaaaa"];
-    const openers = ["I love you so much, ", "I am so proud of you, ", "A little reminder for ", "You make my world softer, ", "Sending the biggest hug to "];
-    const endings = ["Please take care of yourself today. You deserve gentleness, always. ♡", "One small step is still progress. Keep going at your own pace. 🌷", "You are doing better than you think, and I believe in you. 💗", "Eat well, drink some water, and remember that you are deeply loved. 🧸", "Whatever today brings, I am always cheering for you. ✨", "You don't have to be perfect. Just be kind to yourself. I love you. ♡", "I hope you smile today because your smile is my favourite thing. 🌸", "Rest when you need to, celebrate the little wins, and never doubt how special you are. 💕"];
-    function newLove() {const n = nicknames[Math.floor(Math.random() * nicknames.length)], o = openers[Math.floor(Math.random() * openers.length)], e = endings[Math.floor(Math.random() * endings.length)]; $("loveText").textContent = o + n + "! " + e}
-    function today() {return days[todayKey()] || blank()}
-    async function loadAll() {
-      const profile = await getDoc(doc(db, "users", currentUser.uid)); if (profile.exists()) settings = {...settings, ...profile.data().settings}; else await saveProfile();
-      const snap = await getDocs(collection(db, "users", currentUser.uid, "days"));
-      days = {}; snap.forEach(d => days[d.id] = d.data());
-      $("authPanel").classList.add("hidden"); $("app").classList.remove("hidden"); $("nav").classList.remove("hidden");
-      $("today").textContent = new Date().toLocaleDateString("en-PK", {weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Karachi"});
-      populateSettings(); render(); newLove();
+    const niceDate = () => new Intl.DateTimeFormat("en-PK", {timeZone: "Asia/Karachi", weekday: "long", day: "numeric", month: "long", year: "numeric"}).format(new Date());
+    let currentUser = null;
+    let savedToday = false;
+
+    function blankPerson() {
+      return {
+        drinks: {chai: 0, coffee: 0, greenTea: 0, blackTea: 0},
+        noChai: false,
+        water: 0,
+        meals: Object.fromEntries(MEALS.map(m => [m.key, {status: "not-recorded", details: ""}]))
+      };
     }
-    async function saveDay() {const d = today(); d.updatedAt = serverTimestamp(); await setDoc(pathDay(todayKey()), d, {merge: true}); days[todayKey()] = {...d}; render()}
-    async function saveProfile() {await setDoc(doc(db, "users", currentUser.uid), {displayName: "Khwla", settings, updatedAt: serverTimestamp()}, {merge: true});}
-    function populateSettings() {for (const k of ["breakfastTime", "lunchTime", "dinnerTime", "waterStart", "waterEnd", "waterEvery", "mealReminders", "waterReminders"]) {const el = $(k); if (el.type === "checkbox") el.checked = !!settings[k]; else el.value = settings[k] ?? el.value} }
-    function render() {
-      const d = today(); document.querySelectorAll("[data-tea]").forEach(b => b.classList.toggle("active", b.dataset.tea === d.teaType));
-      $("teaCups").value = d.teaCups || 1; $("todayWater").textContent = d.water || 0; $("waterGoalLabel").textContent = d.waterGoal || settings.waterGoal;
-      $("waterProgress").style.width = Math.min(100, (d.water || 0) / (d.waterGoal || settings.waterGoal) * 100) + "%";
-      $("glasses").innerHTML = ""; for (let i = 0; i < (d.waterGoal || settings.waterGoal); i++) {const b = document.createElement("button"); b.className = "glass" + (i < (d.water || 0) ? " filled" : ""); b.textContent = i < (d.water || 0) ? "💧" : "＋"; b.onclick = async () => {d.water = Math.min((d.water || 0) + 1, d.waterGoal || settings.waterGoal); await saveDay()}; $("glasses").append(b)}
-      const mealDefs = [["breakfast", "🌞", "Breakfast"], ["lunch", "🥗", "Lunch"], ["dinner", "🌙", "Dinner"]];
-      $("mealList").innerHTML = mealDefs.map(([k, em, n]) => {const m = d.meals?.[k] || {status: "pending", reason: "", note: ""}; return `<div class="meal"><div class="meal-top"><div class="meal-emoji">${em}</div><div class="meal-title">${n}<div class="status">${m.status === "done" ? "Completed ♡" : m.status === "missed" ? "Missed — reason recorded" : "Not logged yet"}</div></div></div><div class="meal-actions"><button data-meal="${k}" data-status="done" class="${m.status === "done" ? "selected" : ""}">✓ Completed</button><button data-meal="${k}" data-status="missed" class="${m.status === "missed" ? "selected" : ""}">Missed</button><button data-meal="${k}" data-status="pending" class="${m.status === "pending" ? "selected" : ""}">Not logged</button></div>${m.status === "missed" ? `<input class="field" data-reason="${k}" placeholder="Why was this meal missed?" value="${escapeHtml(m.reason || "")}">` : ""}<input class="field" data-note="${k}" placeholder="What did you eat? (optional)" value="${escapeHtml(m.note || "")}"></div>`}).join("");
-      document.querySelectorAll("[data-meal]").forEach(b => b.onclick = async () => {const k = b.dataset.meal; d.meals[k] ||= {}; d.meals[k].status = b.dataset.status; if (b.dataset.status !== "missed") d.meals[k].reason = ""; await saveDay()});
-      document.querySelectorAll("[data-reason]").forEach(el => el.onchange = async () => {d.meals[el.dataset.reason].reason = el.value; await saveDay()});
-      document.querySelectorAll("[data-note]").forEach(el => el.onchange = async () => {d.meals[el.dataset.note].note = el.value; await saveDay()});
-      renderStats(); renderHistory(); renderWeek();
+    function blankDay() {
+      return {
+        date: todayKey(),
+        people: {khwla: blankPerson(), you: blankPerson()},
+        sweets: [],
+        updatedAt: null
+      };
     }
-    function renderStats() {
-      const vals = Object.values(days); let chaiFree = 0, chaiCups = 0, green = 0, black = 0, water = 0, done = 0, missed = 0;
-      vals.forEach(d => {
-        if (["none", "green", "black"].includes(d.teaType)) chaiFree++;
-        if (d.teaType === "chai") chaiCups += Number(d.teaCups || 0);
-        if (d.teaType === "green") green += Number(d.teaCups || 0);
-        if (d.teaType === "black") black += Number(d.teaCups || 0);
-        water += Number(d.water || 0);
-        Object.values(d.meals || {}).forEach(m => {if (m.status === "done") done++; if (m.status === "missed") missed++});
+    let dayData = blankDay();
+
+    function renderDrinkCounters(personKey) {
+      const root = $(personKey + "Drinks");
+      root.innerHTML = DRINKS.map(d => {
+        const count = Number(dayData.people[personKey].drinks[d.key] || 0);
+        return `<div class="drink"><span>${d.emoji}</span><span class="drink-name">${d.label}</span><div class="stepper"><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="-1" aria-label="Decrease ${d.label}">−</button><span class="count">${count}</span><button type="button" data-person="${personKey}" data-drink="${d.key}" data-delta="1" aria-label="Increase ${d.label}">+</button></div></div>`;
+      }).join("");
+      root.querySelectorAll("button[data-drink]").forEach(btn => btn.addEventListener("click", () => {
+        const p = btn.dataset.person, k = btn.dataset.drink, delta = Number(btn.dataset.delta);
+        dayData.people[p].drinks[k] = Math.max(0, Math.min(100, Number(dayData.people[p].drinks[k] || 0) + delta));
+        renderDrinkCounters(p);
+      }));
+    }
+
+    function renderMeals(personKey) {
+      const root = $(personKey === "khwla" ? "mealGridKhwla" : "mealGridYou");
+      const personMeals = dayData.people[personKey].meals || {};
+      root.innerHTML = MEALS.map(m => {
+        const item = personMeals[m.key] || {status: "not-recorded", details: ""};
+        return `<div class="meal-card"><div style="font-size:21px">${m.emoji}</div><h3>${m.label}</h3>
+        <select class="field" data-person-meal-status="${personKey}:${m.key}">
+          <option value="not-recorded" ${item.status === "not-recorded" ? "selected" : ""}>Not recorded</option>
+          <option value="completed" ${item.status === "completed" ? "selected" : ""}>Completed</option>
+          <option value="skipped" ${item.status === "skipped" ? "selected" : ""}>Skipped</option>
+        </select>
+        <textarea class="field" rows="3" data-person-meal-details="${personKey}:${m.key}" placeholder="What did ${personKey === "khwla" ? "Khwla" : "you"} eat? (optional)">${escapeHtml(item.details || "")}</textarea>
+      </div>`;
+      }).join("");
+      root.querySelectorAll("[data-person-meal-status]").forEach(el => el.addEventListener("change", () => {
+        const [p, k] = el.dataset.personMealStatus.split(":"); dayData.people[p].meals[k].status = el.value;
+      }));
+      root.querySelectorAll("[data-person-meal-details]").forEach(el => el.addEventListener("input", () => {
+        const [p, k] = el.dataset.personMealDetails.split(":"); dayData.people[p].meals[k].details = el.value;
+      }));
+    }
+
+    function escapeHtml(value = "") {
+      return String(value).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+    }
+
+    function renderSweets() {
+      $("sweetRows").innerHTML = "";
+      if (!dayData.sweets.length) dayData.sweets.push({name: "", quantity: 1, notes: ""});
+      dayData.sweets.forEach((sweet, index) => {
+        const row = document.createElement("div");
+        row.className = "sweet-row";
+        row.innerHTML = `<select class="field" data-sweet-person="${index}"><option value="khwla" ${sweet.person !== "you" ? "selected" : ""}>Khwla (pink)</option><option value="you" ${sweet.person === "you" ? "selected" : ""}>You (blue)</option></select>
+        <input class="field" data-sweet-name="${index}" placeholder="What sweet?" value="${escapeHtml(sweet.name || "")}">
+        <input class="field" data-sweet-qty="${index}" type="number" min="1" max="100" value="${Number(sweet.quantity || 1)}" aria-label="Quantity">
+        <input class="field sweet-notes" data-sweet-notes="${index}" placeholder="Notes (optional)" value="${escapeHtml(sweet.notes || "")}">
+        <button class="remove" type="button" data-remove-sweet="${index}" aria-label="Remove sweet">×</button>`;
+        $("sweetRows").append(row);
       });
-      $("lifeChaiFree").textContent = chaiFree; $("lifeChaiCups").textContent = chaiCups; $("lifeGreen").textContent = green; $("lifeBlack").textContent = black; $("lifeWater").textContent = water; $("lifeMeals").textContent = done; $("lifeMissed").textContent = missed;
+      $("sweetRows").querySelectorAll("[data-sweet-person]").forEach(el => el.addEventListener("change", () => dayData.sweets[Number(el.dataset.sweetPerson)].person = el.value));
+      $("sweetRows").querySelectorAll("[data-sweet-name]").forEach(el => el.addEventListener("input", () => dayData.sweets[Number(el.dataset.sweetName)].name = el.value));
+      $("sweetRows").querySelectorAll("[data-sweet-qty]").forEach(el => el.addEventListener("input", () => dayData.sweets[Number(el.dataset.sweetQty)].quantity = Math.max(1, Number(el.value || 1))));
+      $("sweetRows").querySelectorAll("[data-sweet-notes]").forEach(el => el.addEventListener("input", () => dayData.sweets[Number(el.dataset.sweetNotes)].notes = el.value));
+      $("sweetRows").querySelectorAll("[data-remove-sweet]").forEach(el => el.addEventListener("click", () => {
+        dayData.sweets.splice(Number(el.dataset.removeSweet), 1);
+        renderSweets();
+      }));
     }
-    function renderHistory() {
-      const month = $("historyMonth").value || todayKey().slice(0, 7); $("historyMonth").value = month;
-      const entries = Object.entries(days).filter(([k]) => k.startsWith(month)).sort((a, b) => b[0].localeCompare(a[0]));
-      $("historyList").innerHTML = entries.length ? entries.map(([k, d]) => {const meals = Object.values(d.meals || {}); return `<div class="history-row"><div><b>${k}</b><div class="tiny">${d.teaType ? `Tea: ${d.teaType} (${d.teaCups || 0} cups)` : "Tea not logged"} · Water: ${d.water || 0} · Meals: ${meals.filter(m => m.status === "done").length} done / ${meals.filter(m => m.status === "missed").length} missed</div>${meals.filter(m => m.status === "missed" && m.reason).map(m => `<div class="tiny">Missed: ${escapeHtml(m.reason)}</div>`).join("")}</div><span>♡</span></div>`}).join("") : '<div class="tiny">No saved entries for this month yet.</div>';
+
+    function renderAll() {
+      for (const p of ["khwla", "you"]) {
+        renderDrinkCounters(p);
+        $(p + "NoChai").checked = !!dayData.people[p].noChai;
+        $(p + "Water").value = Number(dayData.people[p].water || 0);
+      }
+      renderMeals("khwla");
+      renderMeals("you");
+      renderSweets();
     }
-    function renderWeek() {const arr = []; for (let i = 6; i >= 0; i--) {const dt = new Date(); dt.setDate(dt.getDate() - i); const k = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Karachi", year: "numeric", month: "2-digit", day: "2-digit"}).format(dt); arr.push([dt, days[k]?.teaType === "none"])} $("historyList").dataset.week = "";/* weekly view is included in history summaries */}
-    document.querySelectorAll("[data-tea]").forEach(b => b.onclick = () => {document.querySelectorAll("[data-tea]").forEach(x => x.classList.toggle("active", x === b)); window.selectedTea = b.dataset.tea});
-    $("saveTea").onclick = async () => {const d = today(), type = window.selectedTea || d.teaType; if (!type) {toast("Choose a tea check-in first ♡"); return } d.teaType = type; d.teaCups = type === "none" ? 0 : Math.max(0, Number($("teaCups").value || 0)); await saveDay(); $("teaStatus").textContent = "Saved for today ♡"};
-    $("undoWater").onclick = async () => {const d = today(); d.water = Math.max(0, (d.water || 0) - 1); await saveDay()};
-    $("waterGoal").onclick = async () => {const v = prompt("Choose your daily water-glass goal:", String(settings.waterGoal)); if (v && Number(v) > 0 && Number(v) <= 30) {settings.waterGoal = Number(v); await saveProfile(); const d = today(); d.waterGoal = settings.waterGoal; await saveDay()} };
-    $("saveSettings").onclick = async () => {for (const k of ["breakfastTime", "lunchTime", "dinnerTime", "waterStart", "waterEnd"]) settings[k] = $(k).value; settings.waterEvery = Number($("waterEvery").value); settings.mealReminders = $("mealReminders").checked; settings.waterReminders = $("waterReminders").checked; await saveProfile(); toast("Reminder schedule saved ♡")};
-    $("newNote").onclick = newLove; $("historyMonth").onchange = renderHistory;
-    $("exportCsv").onclick = () => {const rows = [["Date", "Tea type", "Tea cups", "Water glasses", "Breakfast status", "Breakfast reason", "Lunch status", "Lunch reason", "Dinner status", "Dinner reason"]]; Object.entries(days).sort().forEach(([k, d]) => rows.push([k, d.teaType || "", d.teaCups || 0, d.water || 0, ...["breakfast", "lunch", "dinner"].flatMap(m => [d.meals?.[m]?.status || "", d.meals?.[m]?.reason || ""])])); const csv = rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "khwla-bloom-history.csv"; a.click(); URL.revokeObjectURL(a.href)};
-    $("signIn").onclick = async () => {try {await signInWithEmailAndPassword(auth, $("email").value, $("password").value)} catch (e) {$("authMessage").textContent = e.message} };
-    $("signUp").onclick = async () => {try {await createUserWithEmailAndPassword(auth, $("email").value, $("password").value)} catch (e) {$("authMessage").textContent = e.message} };
-    $("signOut").onclick = () => signOut(auth);
-    $("enablePush").onclick = async () => {
+
+    function readInputs() {
+      for (const p of ["khwla", "you"]) {
+        dayData.people[p].noChai = $(p + "NoChai").checked;
+        dayData.people[p].water = Math.max(0, Math.min(100, Number($(p + "Water").value || 0)));
+      }
+      for (const p of ["khwla", "you"]) {
+        const root = $(p === "khwla" ? "mealGridKhwla" : "mealGridYou");
+        root.querySelectorAll("[data-person-meal-status]").forEach(el => {const [person, key] = el.dataset.personMealStatus.split(":"); dayData.people[person].meals[key].status = el.value;});
+        root.querySelectorAll("[data-person-meal-details]").forEach(el => {const [person, key] = el.dataset.personMealDetails.split(":"); dayData.people[person].meals[key].details = el.value;});
+      }
+    }
+
+    function dayRef(dateKey = todayKey()) {
+      return doc(db, "users", currentUser.uid, "dailyLogs", dateKey);
+    }
+
+    async function loadToday() {
+      $("todayLabel").textContent = niceDate();
+      $("entryDate").textContent = niceDate();
+      const snap = await getDoc(dayRef());
+      dayData = snap.exists() ? {...blankDay(), ...snap.data(), people: {...blankDay().people, ...(snap.data().people || {})}} : blankDay();
+      for (const p of ["khwla", "you"]) dayData.people[p] = {...blankPerson(), ...(dayData.people[p] || {}), drinks: {...blankPerson().drinks, ...(dayData.people[p]?.drinks || {})}, meals: {...blankPerson().meals, ...(dayData.people[p]?.meals || {})}};
+      dayData.sweets = Array.isArray(dayData.sweets) ? dayData.sweets : [];
+      renderAll();
+      $("saveStatus").textContent = snap.exists() ? "Today's saved entries are loaded. ♡" : "A fresh page for today's little moments. ♡";
+    }
+
+    async function saveToday() {
+      if (!currentUser) return;
+      readInputs();
+      const cleanSweets = dayData.sweets.filter(s => String(s.name || "").trim()).map(s => ({person: s.person || "khwla", name: String(s.name).trim(), quantity: Math.max(1, Number(s.quantity || 1)), notes: String(s.notes || "").trim()}));
+      const payload = {...dayData, date: todayKey(), sweets: cleanSweets, updatedAt: serverTimestamp()};
+      $("saveStatus").textContent = "Saving your little moments…";
+      $("saveDay").disabled = true;
       try {
-        if (!safeConfig()) throw Error("Add your Firebase web config and VAPID public key in index.html first.");
-        if (!("Notification" in window)) throw Error("This browser does not support notifications.");
-        if (!("serviceWorker" in navigator)) throw Error("Service workers are not supported.");
-        const supported = await isSupported(); if (!supported) throw Error("Firebase web messaging is not supported in this browser.");
-        const permission = await Notification.requestPermission(); if (permission !== "granted") throw Error("Notification permission was not granted.");
-        const reg = await navigator.serviceWorker.register("./firebase-messaging-sw.js");
-        const messaging = getMessaging(app); const token = await getToken(messaging, {vapidKey: VAPID_KEY, serviceWorkerRegistration: reg});
-        if (!token) throw Error("Could not register this phone for push notifications.");
-        const tokenId = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)))).map(b => b.toString(16).padStart(2, "0")).join("");
-        await setDoc(doc(db, "users", currentUser.uid, "devices", tokenId), {token, platform: navigator.userAgent, updatedAt: serverTimestamp()});
-        $("pushStatus").textContent = "This phone is registered for push reminders. Send a test from Firebase or wait for your schedule.";
-      } catch (e) {$("pushStatus").textContent = e.message;}
+        await setDoc(dayRef(), payload, {merge: true});
+        dayData.sweets = cleanSweets;
+        $("saveStatus").textContent = "Saved safely in your shared Bloom journal. ♡";
+        renderSweets();
+      } catch (error) {
+        console.error(error);
+        $("saveStatus").textContent = "Couldn't save: " + error.message;
+      } finally {$("saveDay").disabled = false;}
     }
-      ;
-    document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {document.querySelectorAll(".nav button").forEach(x => x.classList.toggle("active", x === b)); document.getElementById(b.dataset.target).scrollIntoView({behavior: "smooth"})});
-    onAuthStateChanged(auth, async u => {currentUser = u; if (u) {try {await loadAll()} catch (e) {$("authMessage").textContent = e.message} } else {$("authPanel").classList.remove("hidden"); $("app").classList.add("hidden"); $("nav").classList.add("hidden")} });
+
+    async function exportWorkbook() {
+      if (!currentUser) return;
+      $("saveStatus").textContent = "Preparing your beautiful workbook…";
+      try {
+        const snapshot = await getDocs(collection(db, "users", currentUser.uid, "dailyLogs"));
+        const rows = snapshot.docs.map(d => ({date: d.id, ...d.data()})).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        if (!rows.length) {$("saveStatus").textContent = "There are no saved days to export yet. Save today's entry first. ♡"; return;}
+        const XLSX = await import("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/+esm");
+        const wb = new XLSX.Workbook();
+        wb.creator = "Bloom";
+        wb.subject = "Our shared daily wellness journal";
+        wb.title = "Bloom — Our little memories";
+        wb.created = new Date();
+        const pink = "D98FA8", pinkLight = "FAEAF0", blue = "83A9D0", blueLight = "EAF2FB", ink = "604B54", cream = "FFFAF7", white = "FFFFFF";
+        function styleHeader(sheet, rowNum, fill) {
+          const row = sheet.getRow(rowNum);
+          row.height = 25;
+          row.eachCell(cell => {
+            cell.font = {bold: true, color: {argb: "FF" + white}, size: 10};
+            cell.fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FF" + fill}};
+            cell.alignment = {vertical: "middle", horizontal: "center", wrapText: true};
+            cell.border = {bottom: {style: "thin", color: {argb: "FFFFFFFF"}}};
+          });
+        }
+        function setupSheet(sheet, headers, widths, fill) {
+          sheet.addRow(headers); styleHeader(sheet, 1, fill);
+          sheet.views = [{state: "frozen", ySplit: 1}];
+          sheet.autoFilter = {from: {row: 1, column: 1}, to: {row: 1, column: headers.length}};
+          widths.forEach((w, i) => sheet.getColumn(i + 1).width = w);
+          sheet.eachRow(row => row.eachCell(cell => {cell.alignment = {vertical: "middle", wrapText: true}; cell.font = {name: "Aptos", size: 10, color: {argb: "FF" + ink}};}));
+        }
+        const daily = wb.addWorksheet("Daily Log");
+        setupSheet(daily, ["Date", "Person", "Chai (cups)", "Coffee (cups)", "Green tea (cups)", "Black tea (cups)", "No chai today", "Water (glasses)", "Breakfast", "Breakfast details", "Lunch", "Lunch details", "Dinner", "Dinner details", "Meetha", "Quantity", "Meetha notes"], [15, 14, 13, 14, 16, 16, 15, 16, 16, 28, 16, 28, 16, 28, 22, 12, 28], pink);
+        for (const entry of rows) {
+          for (const [person, label, fill] of [["khwla", "Khwla", pink], ["you", "You", blue]]) {
+            const p = entry.people?.[person] || {};
+            const drinks = p.drinks || {};
+            const meal = p.meals || {};
+            const sweets = (entry.sweets || []).filter(s => !s.person || s.person === person);
+            const base = [entry.date, label, drinks.chai || 0, drinks.coffee || 0, drinks.greenTea || 0, drinks.blackTea || 0, p.noChai ? "Yes" : "No", p.water || 0,
+            meal.breakfast?.status || "Not recorded", meal.breakfast?.details || "", meal.lunch?.status || "Not recorded", meal.lunch?.details || "", meal.dinner?.status || "Not recorded", meal.dinner?.details || ""];
+            if (sweets.length) {
+              sweets.forEach(s => {const r = daily.addRow([...base, s.name, s.quantity || 1, s.notes || ""]); r.getCell(2).fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FF" + (person === "khwla" ? pinkLight : blueLight)}};});
+            } else {
+              const r = daily.addRow([...base, "", "", ""]);
+              r.getCell(2).fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FF" + (person === "khwla" ? pinkLight : blueLight)}};
+            }
+          }
+        }
+        const drinksSheet = wb.addWorksheet("Drinks Summary");
+        setupSheet(drinksSheet, ["Person", "Drink", "Total cups"], [20, 24, 18], blue);
+        for (const [person, label] of [["khwla", "Khwla"], ["you", "You"]]) {
+          for (const d of DRINKS) {
+            const total = rows.reduce((sum, r) => sum + Number(r.people?.[person]?.drinks?.[d.key] || 0), 0);
+            drinksSheet.addRow([label, d.label, total]);
+          }
+        }
+        const waterSheet = wb.addWorksheet("Water Summary");
+        setupSheet(waterSheet, ["Date", "Khwla — glasses", "You — glasses", "Combined glasses"], [18, 22, 20, 22], blue);
+        rows.forEach(r => {
+          const a = Number(r.people?.khwla?.water || 0), b = Number(r.people?.you?.water || 0);
+          waterSheet.addRow([r.date, a, b, a + b]);
+        });
+        const mealSheet = wb.addWorksheet("Meals Summary");
+        setupSheet(mealSheet, ["Date", "Person", "Breakfast status", "Breakfast details", "Lunch status", "Lunch details", "Dinner status", "Dinner details"], [18, 14, 20, 30, 20, 30, 20, 30], pink);
+        rows.forEach(r => ["khwla", "you"].forEach(person => {
+          const m = r.people?.[person]?.meals || {};
+          mealSheet.addRow([r.date, person === "khwla" ? "Khwla" : "You", m.breakfast?.status || "Not recorded", m.breakfast?.details || "", m.lunch?.status || "Not recorded", m.lunch?.details || "", m.dinner?.status || "Not recorded", m.dinner?.details || ""]);
+        }));
+        const sweetSheet = wb.addWorksheet("Meetha Moments");
+        setupSheet(sweetSheet, ["Date", "Person", "Sweet", "Quantity", "Notes"], [18, 14, 28, 14, 38], pink);
+        rows.forEach(r => (r.sweets || []).forEach(s => sweetSheet.addRow([r.date, s.person === "you" ? "You" : "Khwla", s.name, s.quantity || 1, s.notes || ""])));
+        const summary = wb.addWorksheet("Our Summary", 0);
+        summary.mergeCells("A1:D1");
+        summary.getCell("A1").value = "Bloom — Our little memories ♡";
+        summary.getCell("A1").font = {name: "Aptos Display", size: 20, bold: true, color: {argb: "FF87576A"}};
+        summary.getCell("A1").fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FFFFF1F5"}};
+        summary.getRow(1).height = 38;
+        summary.addRow(["A little look at the moments we've saved", "", "", ""]);
+        summary.addRow([]);
+        summary.addRow(["Metric", "Khwla", "You", "Together"]);
+        styleHeader(summary, 4, pink);
+        const metrics = [
+          ["Chai cups", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.drinks?.chai || 0), 0)],
+          ["Coffee cups", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.drinks?.coffee || 0), 0)],
+          ["Green tea cups", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.drinks?.greenTea || 0), 0)],
+          ["Black tea cups", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.drinks?.blackTea || 0), 0)],
+          ["Water glasses", p => rows.reduce((s, r) => s + Number(r.people?.[p]?.water || 0), 0)]
+        ];
+        metrics.forEach(([label, fn]) => summary.addRow([label, fn("khwla"), fn("you"), fn("khwla") + fn("you")]));
+        summary.addRow(["Days saved", rows.length, rows.length, rows.length]);
+        summary.addRow(["Meetha entries", "", "", rows.reduce((s, r) => s + (r.sweets || []).length, 0)]);
+        summary.columns = [{width: 28}, {width: 20}, {width: 20}, {width: 20}];
+        summary.views = [{state: "frozen", ySplit: 4}];
+        summary.eachRow((row, i) => {if (i > 4) row.eachCell(c => {c.font = {name: "Aptos", size: 11, color: {argb: "FF" + ink}}; c.alignment = {vertical: "middle"};});});
+        [daily, drinksSheet, waterSheet, mealSheet, sweetSheet].forEach(sheet => {
+          sheet.eachRow((row, i) => {if (i > 1) {row.height = 22; row.eachCell(cell => {cell.alignment = {vertical: "middle", wrapText: true}; if (i % 2 === 0) cell.fill = {type: "pattern", pattern: "solid", fgColor: {argb: "FFFFFAF8"}};});} });
+        });
+        const buffer = await wb.xlsx.writeBuffer();
+        const blob = new Blob([buffer], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = `Bloom-Our-Little-Memories-${todayKey()}.xlsx`; a.click();
+        URL.revokeObjectURL(url);
+        $("saveStatus").textContent = `Your Excel workbook is ready — ${rows.length} saved day(s). ♡`;
+      } catch (error) {
+        console.error(error);
+        $("saveStatus").textContent = "Excel export failed: " + error.message;
+      }
+    }
+
+    $("signIn").onclick = async () => {
+      $("authMessage").textContent = "Signing in…";
+      try {await signInWithEmailAndPassword(auth, $("email").value, $("password").value);}
+      catch (e) {$("authMessage").textContent = e.message;}
+    };
+    $("signUp").onclick = async () => {
+      $("authMessage").textContent = "Creating your shared account…";
+      try {await createUserWithEmailAndPassword(auth, $("email").value, $("password").value);}
+      catch (e) {$("authMessage").textContent = e.message;}
+    };
+    $("signOut").onclick = () => signOut(auth);
+    $("saveDay").onclick = saveToday;
+    $("exportExcel").onclick = exportWorkbook;
+    $("addSweet").onclick = () => {readInputs(); dayData.sweets.push({name: "", quantity: 1, notes: ""}); renderSweets();};
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      if (user) {
+        try {
+          $("authPanel").classList.add("hidden"); $("app").classList.remove("hidden");
+          await loadToday();
+        } catch (e) {$("saveStatus").textContent = "Couldn't load today's entry: " + e.message;}
+      } else {
+        $("authPanel").classList.remove("hidden"); $("app").classList.add("hidden");
+      }
+    });
   </script>
 </body>
 
